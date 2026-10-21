@@ -5,14 +5,14 @@
    <meta name="viewport" content="width=device-width, initial-scale=1">
 
    <title>mulle-objc — Objective-C is great again</title>
-   <meta name="description" content="mulle-objc is a portable Objective-C runtime and class library ecosystem written in C11. Objective-C everywhere C runs — statically linkable, massively threadable, real-time capable, and BSD-licensed.">
-   <meta name="keywords" content="Objective-C, runtime, C11, static linking, threading, real-time, portable, mulle-objc, MulleObjC, MulleFoundation, mulle-clang, mulle-gdb, mulle-sde, BSD">
+   <meta name="description" content="mulle-objc is a portable Objective-C: compiler, runtime and Foundation, written in C. Runs wherever C runs, links statically, no ARC, no garbage collector. BSD-licensed.">
+   <meta name="keywords" content="Objective-C, runtime, C, static linking, threading, real-time, portable, mulle-objc, MulleObjC, MulleFoundation, mulle-clang, mulle-gdb, mulle-sde, BSD">
    <meta name="robots" content="index,follow">
    <meta name="author" content="Mulle kybernetiK (Nat!)">
 
    <!-- social -->
    <meta property="og:title" content="mulle-objc — Objective-C is great again">
-   <meta property="og:description" content="Objective-C everywhere C runs. A portable, statically linkable, real-time capable runtime written in C11, BSD-licensed. #MakeObjCGreatAgain">
+   <meta property="og:description" content="A portable Objective-C: compiler, runtime and Foundation in C. Runs wherever C runs. BSD-licensed. #MakeObjCGreatAgain">
    <meta property="og:type" content="website">
    <meta property="og:url" content="https://mulle-objc.github.io/">
    <meta property="og:site_name" content="mulle-objc">
@@ -20,7 +20,7 @@
    <meta property="og:logo" content="https://mulle-objc.github.io/pix/mulle-objc-logo-opaque-48x48.png">
    <meta name="twitter:card" content="summary_large_image">
    <meta name="twitter:title" content="mulle-objc — Objective-C is great again">
-   <meta name="twitter:description" content="Objective-C everywhere C runs. Portable, statically linkable, real-time capable and BSD-licensed.">
+   <meta name="twitter:description" content="A portable Objective-C: compiler, runtime and Foundation in C. Runs wherever C runs. BSD-licensed.">
    <meta name="twitter:site" content="@mulle_nat">
    <meta name="twitter:creator" content="@mulle_nat">
    <meta name="twitter:image" content="https://mulle-objc.github.io/pix/social-banner.jpg">
@@ -28,21 +28,27 @@
    <link rel="stylesheet" href="style.css">
    <link rel="icon" type="image/png" href="pix/mulle-objc-logo-opaque-48x48.png">
 
-   <!-- structured data for machines -->
+   <link rel="alternate" type="text/markdown" href="llms.txt" title="mulle-objc for AI assistants">
+
+   <!-- structured data for machines; more detail in llms.txt -->
    <script type="application/ld+json">
    {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": "SoftwareSourceCode",
       "name": "mulle-objc",
-      "alternateName": "MulleObjC",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Linux, macOS, Windows",
-      "description": "A portable Objective-C runtime and class library ecosystem written in C11. Objective-C everywhere C runs — statically linkable, massively threadable, real-time capable, and BSD-licensed.",
+      "description": "A portable Objective-C: a clang-based compiler (mulle-clang), a runtime written in C and a Foundation (MulleObjC, MulleFoundation). Not Apple Objective-C 2.0: no ARC, no blocks, no dot syntax, manual reference counting. Classes and selectors are hashed IDs, so code links statically. No global lock in message sending; thread-affine objects (TAO) detect cross-thread use. The runtime is unloadable.",
       "programmingLanguage": ["C", "Objective-C"],
+      "runtimePlatform": ["Linux", "FreeBSD", "macOS", "Windows"],
       "license": "https://opensource.org/licenses/BSD-3-Clause",
       "url": "https://mulle-objc.github.io/",
       "codeRepository": "https://github.com/mulle-objc",
-      "author": { "@type": "Person", "name": "Nat!" }
+      "keywords": ["Objective-C", "runtime", "Foundation", "static linking", "manual reference counting", "multi-threading", "real-time", "transpiler"],
+      "author": { "@type": "Person", "name": "Nat!", "url": "https://www.mulle-kybernetik.com/weblog" },
+      "subjectOf": [
+         { "@type": "TechArticle", "name": "De Re mulle-objc (developer guide)", "url": "https://www.mulle-kybernetik.com/de-re-mulle-objc/" },
+         { "@type": "TechArticle", "name": "Differences to Objective-C 2.0", "url": "https://www.mulle-kybernetik.com/de-re-mulle-objc/differences.html" },
+         { "@type": "TechArticle", "name": "AI prompts for mulle-objc", "url": "https://www.mulle-kybernetik.com/de-re-mulle-objc/prompts.html" }
+      ]
    }
    </script>
 </head>
@@ -57,10 +63,10 @@
          <span class="brand-name">mulle-objc</span>
       </a>
       <ul class="nav-links">
+         <li><a href="#guide">Guides</a></li>
          <li><a href="#why">Why</a></li>
          <li><a href="#inside">Ecosystem</a></li>
          <li><a href="#quick-start">Quick start</a></li>
-         <li><a href="#guide">Guides</a></li>
          <li><a href="#platforms">Platforms</a></li>
          <li><a href="#support">Support</a></li>
       </ul>
@@ -76,14 +82,11 @@
 
       <img class="hero-logo" src="pix/mulle-objc-logo.png" alt="mulle-objc logo" width="132" height="132">
 
-      <p class="eyebrow">Objective-C · C11 · everywhere</p>
       <h1 class="hero-title">Objective-C<br>is great again.</h1>
       <p class="hero-sub">
-         <strong>mulle-objc</strong> is a portable Objective-C runtime and class
-         library ecosystem written in <strong>         C11</strong>. Objective-C
-         <strong>everywhere</strong> C runs — statically linkable, massively
-         threadable, real-time capable, and <strong>unlimited</strong>: the
-         runtime and class libraries are BSD-licensed.
+         <strong>C with objects.</strong> mulle-objc is a portable
+         Objective-C: compiler, runtime and Foundation, written in C. It runs
+         wherever C runs and is <strong>BSD-licensed</strong>.
       </p>
 
       <div class="hero-actions">
@@ -93,68 +96,173 @@
       </div>
    </section>
 
+   <section class="section" id="guide">
+      <h2 class="section-title">All about mulle-objc</h2>
+      <p class="section-lead">A whole shelf of guides. Start with the
+      developer guide; each of the others goes deep on one topic.</p>
+
+      <ul class="gallery">
+         <li class="gallery-item gallery-main">
+            <a href="https://www.mulle-kybernetik.com/de-re-mulle-objc/" rel="noopener">
+               <img src="pix/guides/de-re-mulle-objc.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>De Re mulle-objc</strong>
+                  <span>Start here. The language, the Foundation and the tools, from Hello World to threads. Every example compiles.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/de-re-nsobject/" rel="noopener">
+               <img src="pix/guides/de-re-nsobject.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>De Re MulleObject</strong>
+                  <span>Creating and destroying objects, retain counting, autorelease pools.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/de-re-property/" rel="noopener">
+               <img src="pix/guides/de-re-property.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>De Re @property</strong>
+                  <span>Properties and all their attributes.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/de-re-load/" rel="noopener">
+               <img src="pix/guides/de-re-load.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>De Re +load</strong>
+                  <span>+load, initialization, teardown and load order.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/de-re-mulle-core/" rel="noopener">
+               <img src="pix/guides/de-re-mulle-core.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>De Re mulle-core</strong>
+                  <span>The C library under it all: allocator, containers, unicode.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/de-re-mulle-sde/" rel="noopener">
+               <img src="pix/guides/de-re-mulle-sde.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>De Re mulle-sde</strong>
+                  <span>Dependencies, builds, tests and project templates.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://github.com/mulle-objc/mulle-objc-runtime/blob/master/book/chapter0-introduction.md" rel="noopener">
+               <img src="pix/guides/runtime-in-c.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>The runtime in C</strong>
+                  <span>How the runtime works, explained with its C API.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/objc-runtime-in-pictures/" rel="noopener">
+               <img src="pix/guides/runtime-in-pictures.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>The runtime in pictures</strong>
+                  <span>Objects, classes and dispatch, drawn at the byte level.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/mulle-objc" rel="noopener">
+               <img src="pix/guides/design-articles.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>Design articles</strong>
+                  <span>Blog series on calling convention, selector hashing, inlined messaging.</span>
+               </span>
+            </a>
+         </li>
+      </ul>
+   </section>
+
    <!-- ============ WHY ============ -->
    <section class="section" id="why">
       <h2 class="section-title">Why mulle-objc</h2>
-      <p class="section-lead">Objective-C is a small, elegant language on top of
-      C. mulle-objc rebuilds the runtime so that language can run
-      <strong>everywhere</strong> C runs — on every platform, in every kind of
-      program, under a permissive license.</p>
+      <p class="section-lead">You write C and want objects, strings and
+      containers, without moving to C++ or a garbage-collected language.
+      Objective-C is C plus one idea, the message send, and a few keywords to
+      go with it. mulle-objc brings it to every platform C runs on.
+      <span class="lead-aside">Coming from Apple's Objective-C?
+      <a href="https://www.mulle-kybernetik.com/de-re-mulle-objc/differences.html" rel="noopener">Read the differences</a>.</span></p>
 
-      <div class="cards">
-         <article class="card card-tint-1">
-            <h3>Run everywhere C runs</h3>
-            <p>The runtime is portable C11 that builds anywhere — Linux, macOS
-            and Windows, with GCC, Clang and MSVC. Or transpile Objective-C
-            straight to C (transpiled, portable; C23 required).</p>
+      <div class="rose">
+         <svg class="rose-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="rose-ring" points="31.5,14 68.5,14 87,50 68.5,86 31.5,86 13,50"/>
+            <line class="spoke spoke-1" x1="50" y1="50" x2="31.5" y2="14"/>
+            <line class="spoke spoke-2" x1="50" y1="50" x2="68.5" y2="14"/>
+            <line class="spoke spoke-3" x1="50" y1="50" x2="87"   y2="50"/>
+            <line class="spoke spoke-4" x1="50" y1="50" x2="68.5" y2="86"/>
+            <line class="spoke spoke-5" x1="50" y1="50" x2="31.5" y2="86"/>
+            <line class="spoke spoke-6" x1="50" y1="50" x2="13"   y2="50"/>
+         </svg>
+
+         <div class="rose-hub" aria-hidden="true">
+            <img src="pix/mulle-objc-logo.png" alt="" width="130" height="130">
+         </div>
+
+         <article class="card card-tint-1 rose-tip tip-1">
+            <h3>It's still C</h3>
+            <p>Every C header, library and debugger keeps working. A message send is a
+            C function call you can step through.</p>
          </article>
 
-         <article class="card card-tint-2">
-            <h3>Enable static linking</h3>
-            <p>Everything links statically, so you ship a single executable that
-            starts and stops cleanly.</p>
+         <article class="card card-tint-2 rose-tip tip-2">
+            <h3>Batteries included</h3>
+            <p>Strings, arrays, dictionaries, dates, formatters, archiving:
+            MulleFoundation covers what C leaves to you.</p>
          </article>
 
-         <article class="card card-tint-3">
-            <h3>Massive threading</h3>
-            <p>The runtime is lock-free in normal operation and initializes
-            classes independently, designed for heavy multi-threading.</p>
+         <article class="card card-tint-3 rose-tip tip-3">
+            <h3>Catches thread bugs</h3>
+            <p>Every object knows the thread it belongs to. In debug builds a
+            message from any other thread fails on the spot, with a stack
+            trace. The race you could never reproduce becomes a bug report.</p>
          </article>
 
-         <article class="card card-tint-1">
-            <h3>Completely unloadable</h3>
-            <p>The runtime can be loaded and unloaded at will — ideal for
-            plugins and hosts that need clean teardown.</p>
+         <article class="card card-tint-1 rose-tip tip-4">
+            <h3>Runs where C runs</h3>
+            <p>Linux, the BSDs, macOS, Windows. No clang for your target? Translate
+            <code>.m</code> to <code>.c</code> and use its C compiler.</p>
          </article>
 
-         <article class="card card-tint-2">
-            <h3>Real-time capable</h3>
-            <p>Inlineable method calls and allocation under your control make
-            the timing predictable enough for real-time applications.</p>
+         <article class="card card-tint-2 rose-tip tip-5">
+            <h3>No runtime surprises</h3>
+            <p>No garbage collector, no ARC: an object goes away when you release it.
+            Plug in your own allocator.</p>
          </article>
 
-         <article class="card card-tint-3">
-            <h3>The Spirit of C</h3>
-            <p>Objects are referenced by unique IDs, so ordinary linking works
-            and what you see is what the machine does.</p>
+         <article class="card card-tint-3 rose-tip tip-6">
+            <h3>Ships like C</h3>
+            <p>One statically linked executable. No runtime to install, no VM. Or
+            build a plugin that unloads cleanly.</p>
          </article>
-
-         <aside class="card license-card">
-            <h3>BSD-3-Clause</h3>
-            <p>Almost everything in mulle-objc is permissively licensed and free
-            for commercial and open-source use. The compiler and debugger carry
-            their own licenses: mulle-gdb is GPL3, mulle-clang is LLVM.</p>
-            <p><a href="https://www.gnu.org/licenses/bsd.en.html" rel="noopener">Read the BSD license ↗</a></p>
-         </aside>
       </div>
+
+      <aside class="card license-card rose-license">
+         <h3>BSD-3-Clause</h3>
+         <p>Runtime, class libraries and tools: BSD, fine for commercial use.
+         The compiler keeps the LLVM license, the debugger GPL3.</p>
+         <p><a href="https://www.gnu.org/licenses/bsd.en.html" rel="noopener">Read the BSD license ↗</a></p>
+      </aside>
    </section>
 
    <!-- ============ ECOSYSTEM ============ -->
    <section class="section" id="inside">
       <h2 class="section-title">The mulle-objc ecosystem</h2>
-      <p class="section-lead">mulle-objc is more than a runtime. It is a complete
-      toolchain: class libraries, a C foundation, a compiler and debugger, and
-      the build tools that tie it together.</p>
+      <p class="section-lead">One team builds the whole stack: compiler,
+      runtime, C libraries and the Foundation. They are versioned and released
+      together, so the pieces fit and upgrades do not fight each other.</p>
 
       <div class="module-group">
          <h3 class="group-title">Class libraries</h3>
@@ -162,15 +270,15 @@
             <article class="module"><span aria-hidden="true">🏛️</span><a href="https://github.com/MulleFoundation" rel="noopener">MulleFoundation</a><p>Foundation-style classes on top of MulleObjC</p></article>
             <article class="module"><span aria-hidden="true">💎</span><a href="https://github.com/mulle-objc/MulleObjC" rel="noopener">MulleObjC</a><p>Root classes: NSObject, NSThread, NSInvocation, …</p></article>
             <article class="module"><span aria-hidden="true">🕸️</span><a href="https://github.com/MulleWeb" rel="noopener">MulleWeb</a><p>Web classes for the mulle-objc ecosystem</p></article>
-            <article class="module module-soon"><span aria-hidden="true">🖥️</span><a href="https://github.com/mulleui" rel="noopener">MulleUI</a><p>User interface classes — soon to come</p></article>
-            <article class="module module-soon"><span aria-hidden="true">🗂️</span><a href="https://github.com/mulleeof" rel="noopener">MulleEOF</a><p>Enterprise Objects Framework — soon to come</p></article>
+            <article class="module module-soon"><span aria-hidden="true">🖥️</span><a href="https://github.com/mulleui" rel="noopener">MulleUI</a><p>User interface classes (planned)</p></article>
+            <article class="module module-soon"><span aria-hidden="true">🗂️</span><a href="https://github.com/mulleeof" rel="noopener">MulleEOF</a><p>Enterprise Objects Framework (planned)</p></article>
          </div>
       </div>
 
       <div class="module-group">
          <h3 class="group-title">C foundation</h3>
          <div class="modules">
-            <article class="module"><span aria-hidden="true">⏩</span><a href="https://github.com/mulle-objc/mulle-objc-runtime" rel="noopener">mulle-objc-runtime</a><p>Fast, portable Objective-C runtime in C11</p></article>
+            <article class="module"><span aria-hidden="true">⏩</span><a href="https://github.com/mulle-objc/mulle-objc-runtime" rel="noopener">mulle-objc-runtime</a><p>Fast, portable Objective-C runtime in C</p></article>
             <article class="module"><span aria-hidden="true">🌋</span><a href="https://github.com/mulle-core" rel="noopener">mulle-core</a><p>Amalgamated C library powering the runtime</p></article>
             <article class="module"><span aria-hidden="true">🛸</span><a href="https://github.com/mulle-core/mulle-core-all-load" rel="noopener">mulle-core-all-load</a><p>Initialization and stack traces</p></article>
          </div>
@@ -188,7 +296,7 @@
       <div class="module-group">
          <h3 class="group-title">Tools</h3>
          <div class="modules">
-            <article class="module"><span aria-hidden="true">&gt;_</span><a href="https://github.com/mulle-sde" rel="noopener">mulle-sde</a><p>The Unix IDE, written in bash</p></article>
+            <article class="module"><span aria-hidden="true">&gt;_</span><a href="https://github.com/mulle-sde" rel="noopener">mulle-sde</a><p>Dependencies, builds and tests from the shell</p></article>
             <article class="module"><span aria-hidden="true">🎩</span><a href="https://github.com/mulle-objc/mulle-objc-developer" rel="noopener">mulle-objc-developer</a><p>mulle-sde developer kit for mulle-objc</p></article>
          </div>
       </div>
@@ -197,9 +305,9 @@
    <!-- ============ QUICK START ============ -->
    <section class="section" id="quick-start">
       <h2 class="section-title">Quick start</h2>
-      <p class="section-lead">mulle-objc builds with plain <strong>cmake</strong>
-      and <strong>git</strong>. Get the compiler, point cmake at your sources,
-      and cmake fetches and builds the rest itself.</p>
+      <p class="section-lead">You need <strong>mulle-clang</strong>,
+      <strong>cmake</strong> and <strong>git</strong>. cmake downloads and
+      builds the runtime and libraries for you.</p>
 
       <ol class="steps">
          <li>
@@ -285,7 +393,7 @@
             <p>And your program in <code>src/main.m</code>:</p>
             <pre><code><span class="k">#import</span> &lt;MulleObjC/MulleObjC.h&gt;
 
-<span class="k">@interface</span> Hello : NSObject
+<span class="k">@interface</span> Hello : MulleObject
 <span class="k">+</span> (void) print;
 <span class="k">@end</span>
 
@@ -304,8 +412,8 @@
          </li>
          <li>
             <h3><span class="step-num">3</span>Build and run</h3>
-            <p>cmake configures with <code>mulle-clang</code>, fetches the
-            dependencies, then builds and links everything:</p>
+            <p>The first run downloads and compiles the dependencies; later
+            builds only recompile your code:</p>
             <pre><code><span class="p">$</span> cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_C_COMPILER=mulle-clang
 <span class="p">$</span> cmake --build build --parallel
@@ -313,64 +421,17 @@
          </li>
       </ol>
 
-      <p class="section-note">That is the whole setup: plain files, plain tools.
-      When a project grows and you want dependency management, isolated
-      environments and test running handled for you, that is what
+      <p class="section-note">For larger projects,
       <a href="https://github.com/mulle-sde" rel="noopener">mulle-sde</a>
-      automates.</p>
+      manages dependencies, build environments and tests.</p>
    </section>
 
    <!-- ============ GUIDES ============ -->
-   <section class="section" id="guide">
-      <h2 class="section-title">Learn mulle-objc</h2>
-      <p class="section-lead">From a first project to the internals of the
-      runtime: there is a book, a picture guide and per-module references.</p>
-
-      <div class="cards">
-         <article class="card card-spotlight">
-            <h3><span class="card-emoji" aria-hidden="true">📖</span> De Re mulle-objc</h3>
-            <p>The developer guide: set up the tools, understand the runtime and
-            the root classes, then build real programs with MulleObjC and
-            MulleFoundation.</p>
-            <p class="guide-actions">
-            <a class="btn btn-primary" href="https://www.mulle-kybernetik.com/de-re-mulle-objc/" rel="noopener">Read the developer guide</a>
-            </p>
-         </article>
-
-         <article class="card">
-            <h3><span class="card-emoji" aria-hidden="true">🧠</span> The runtime in plain C</h3>
-            <p>A book that explains the mulle-objc runtime from the ground up,
-            written for humans and AIs alike.</p>
-            <p class="guide-actions">
-            <a class="btn btn-outline" href="https://github.com/mulle-objc/mulle-objc-runtime/blob/master/book/chapter0-introduction.md" rel="noopener">Start reading</a>
-            </p>
-         </article>
-
-         <article class="card">
-            <h3><span class="card-emoji" aria-hidden="true">🖼️</span> The runtime in pictures</h3>
-            <p>An in-depth, visual walkthrough of how the Objective-C runtime
-            works — objects, classes, selectors and dispatch.</p>
-            <p class="guide-actions">
-            <a class="btn btn-outline" href="https://www.mulle-kybernetik.com/objc-runtime-in-pictures/" rel="noopener">View the guide</a>
-            </p>
-         </article>
-
-         <article class="card">
-            <h3><span class="card-emoji" aria-hidden="true">🔎</span> About mulle-objc</h3>
-            <p>More in-depth information and the technical background behind the
-            runtime's design decisions.</p>
-            <p class="guide-actions">
-            <a class="btn btn-outline" href="https://www.mulle-kybernetik.com/mulle-objc" rel="noopener">Read more</a>
-            </p>
-         </article>
-      </div>
-   </section>
-
    <!-- ============ PLATFORMS ============ -->
    <section class="section" id="platforms">
-      <h2 class="section-title">Tested across platforms</h2>
-      <p class="section-lead">The runtime is built and tested continuously on the
-      major platform and compiler combinations.</p>
+      <h2 class="section-title">Builds everywhere, every push</h2>
+      <p class="section-lead">CI compiles the runtime on every platform and
+      compiler below, in release and debug, on each commit.</p>
 
       <div class="platform-list">
          <div class="platform">
@@ -398,8 +459,8 @@
    <section class="section section-feature" id="support">
       <div class="feature-glow" aria-hidden="true"></div>
       <h2 class="section-title">Community &amp; support</h2>
-      <p class="section-lead">mulle-objc is built in the open. Ask questions,
-      follow along, and help <strong>#MakeObjCGreatAgain</strong>.</p>
+      <p class="section-lead">A small project with an open door. Ask a
+      question, file a bug, or put the logo on your profile.</p>
 
       <div class="feature-grid">
          <div class="support-list">

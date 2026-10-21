@@ -240,19 +240,6 @@ code { font-size: 0.9em; color: var(--accent); }
    filter: drop-shadow(0 0 30px rgba(79, 214, 234, 0.30));
 }
 
-.eyebrow {
-   position: relative;
-   display: inline-block;
-   margin: 0 0 1.3rem;
-   padding: 0.3rem 0.9rem;
-   border: 1px solid var(--line-strong);
-   border-radius: var(--radius);
-   background: rgba(127, 199, 217, 0.04);
-   color: var(--muted);
-   font-family: var(--font-mono);
-   font-size: 0.82rem;
-   letter-spacing: 0.04em;
-}
 
 .hero-title {
    position: relative;
@@ -339,6 +326,12 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
    color: var(--muted);
    font-size: 1rem;
 }
+.lead-aside {
+   display: block;
+   margin-top: 0.6rem;
+   font-size: 0.9rem;
+   color: var(--faint);
+}
 
 /* ------------------------------------------------------------------- cards */
 .cards {
@@ -375,6 +368,188 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
 
 .card p.guide-actions { margin-top: 1.1rem; }
+
+/* ------------------------------------------------------------- hex rose */
+/* six feature tips on the corners of a hexagon, spokes to a central hub.
+   tip centers in % of the rose box, must match the svg coordinates */
+.rose {
+   --tip-w: clamp(190px, 24%, 245px);
+   position: relative;
+   height: 36rem;
+   margin: 0 0 1.5rem;
+}
+
+.rose-lines {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   overflow: visible;
+}
+.rose-ring {
+   fill: none;
+   stroke: var(--line);
+   stroke-width: 1;
+   stroke-dasharray: 2 6;
+   vector-effect: non-scaling-stroke;
+}
+.spoke {
+   stroke: var(--line-strong);
+   stroke-width: 1.5;
+   stroke-dasharray: 6 8;
+   vector-effect: non-scaling-stroke;
+   animation: spoke-flow 1.6s linear infinite;   /* messages flowing out */
+   transition: stroke 0.18s ease;
+}
+@keyframes spoke-flow { to { stroke-dashoffset: -28; } }
+
+/* highlight the spoke of the hovered tip */
+.rose:has(.tip-1:hover) .spoke-1,
+.rose:has(.tip-2:hover) .spoke-2,
+.rose:has(.tip-3:hover) .spoke-3,
+.rose:has(.tip-4:hover) .spoke-4,
+.rose:has(.tip-5:hover) .spoke-5,
+.rose:has(.tip-6:hover) .spoke-6 {
+   stroke: var(--warm);
+   filter: drop-shadow(0 0 4px rgba(242, 166, 90, 0.7));
+}
+
+.rose-hub {
+   position: absolute;
+   left: 50%;
+   top: 50%;
+   transform: translate(-50%, -50%);
+   width: 10.5rem;
+   height: 10.5rem;
+   border-radius: 50%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 0.4rem;
+   background: radial-gradient(circle, var(--panel-hover) 0 60%, var(--bg) 100%);
+   border: 1px solid var(--line-strong);
+   box-shadow: var(--glow), inset 0 0 24px rgba(79, 214, 234, 0.12);
+   font-family: var(--font-mono);
+   font-weight: 700;
+   color: var(--accent);
+}
+/* same soft white disc as .hero-logo, so the dark seal reads */
+.rose-hub img {
+   width: 130px;
+   height: 130px;
+   border-radius: 50%;
+   background: radial-gradient(circle at 50% 46%,
+               rgba(255, 255, 255, 0.94) 0%,
+               rgba(255, 255, 255, 0.80) 52%,
+               rgba(255, 255, 255, 0.34) 80%,
+               transparent 100%);
+   filter: drop-shadow(0 0 14px rgba(79, 214, 234, 0.30));
+}
+
+.rose-tip {
+   position: absolute;
+   width: var(--tip-w);
+   padding: 1rem 1.1rem;
+   transform: translate(-50%, -50%);
+   background-color: var(--panel);   /* opaque, so spokes end at the edge */
+}
+.rose-tip h3 { font-size: 0.98rem; margin-bottom: 0.35rem; }
+.rose-tip p  { font-size: 0.86rem; line-height: 1.45; }
+
+.tip-1 { left: 31.5%; top: 14%; }
+.tip-2 { left: 68.5%; top: 14%; }
+.tip-3 { left: 87%;   top: 50%; }
+.tip-4 { left: 68.5%; top: 86%; }
+.tip-5 { left: 31.5%; top: 86%; }
+.tip-6 { left: 13%;   top: 50%; }
+
+/* the tint classes are translucent; layer them over an opaque panel */
+.rose-tip.card-tint-1 { background-color: #17262b; }
+.rose-tip.card-tint-2 { background-color: #221e1d; }
+.rose-tip.card-tint-3 { background-color: #172524; }
+
+/* narrow screens: plain stacked list, no hub, no spokes */
+@media (max-width: 900px) {
+   .rose {
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+   }
+   .rose-lines,
+   .rose-hub { display: none; }
+   .rose-tip {
+      position: static;
+      width: auto;
+      transform: none;
+   }
+}
+
+/* ----------------------------------------------------------------- gallery */
+/* guide covers; the first (main guide) takes a 2x2 slot */
+.gallery {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 1rem;
+}
+.gallery-main { grid-column: span 2; grid-row: span 2; }
+
+.gallery-item a {
+   display: flex;
+   flex-direction: column;
+   height: 100%;
+   overflow: hidden;
+   background: var(--panel);
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   color: inherit;
+   text-decoration: none;
+   transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.gallery-item a:hover,
+.gallery-item a:focus-visible {
+   border-color: var(--line-strong);
+   transform: translateY(-3px);
+   box-shadow: var(--glow);
+}
+
+.gallery-item img {
+   display: block;
+   width: 100%;
+   height: auto;
+   aspect-ratio: 16 / 9;
+   object-fit: cover;
+   transition: transform 0.3s ease;
+}
+.gallery-item a:hover img { transform: scale(1.04); }
+
+.gallery-text {
+   position: relative;      /* stays above the zoomed image */
+   display: flex;
+   flex-direction: column;
+   gap: 0.25rem;
+   padding: 0.8rem 0.9rem 0.9rem;
+   background: var(--panel);
+}
+.gallery-text strong { font-size: 0.95rem; color: var(--text); }
+.gallery-text span   { font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
+
+.gallery-main .gallery-text { flex: 1; padding: 1.1rem 1.2rem; }
+.gallery-main .gallery-text strong { font-size: 1.15rem; color: var(--accent); }
+.gallery-main .gallery-text span   { font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+   .gallery { grid-template-columns: repeat(2, 1fr); }
+   .gallery-main { grid-row: auto; }
+}
+@media (max-width: 520px) {
+   .gallery { grid-template-columns: 1fr; }
+   .gallery-main { grid-column: auto; grid-row: auto; }
+}
 
 /* ----------------------------------------------------------------- modules */
 .module-group { margin-bottom: 2rem; }
@@ -621,7 +796,6 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 .card-tint-1,
 .card-tint-2,
 .card-tint-3,
-#guide .card,
 aside.license-card,
 .module,
 .support-item,
@@ -636,7 +810,6 @@ aside.license-card,
 .card-tint-1:hover,
 .card-tint-2:hover,
 .card-tint-3:hover,
-#guide .card:hover,
 .module:hover {
    background-image: var(--card-pattern);
    background-size: var(--card-pattern-size);

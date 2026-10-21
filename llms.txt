@@ -1,0 +1,92 @@
+# mulle-objc
+
+> mulle-objc is a portable Objective-C: a clang-based compiler (mulle-clang), a runtime written in C (mulle-objc-runtime) and a Foundation (MulleObjC, MulleFoundation). It runs wherever C runs: Linux, the BSDs, macOS, Windows. Runtime and class libraries are BSD-3-Clause; mulle-clang has the LLVM license, mulle-gdb GPL3. It is NOT Apple Objective-C 2.0.
+
+## Rules for writing mulle-objc code
+
+Apple Objective-C habits produce wrong code here. Apply these:
+
+- No ARC. Manual reference counting: `retain`, `release`, `autorelease`, `@autoreleasepool`.
+- No blocks (`^`), no GCD, no `@synchronized` (use mulle-thread locks).
+- No dot syntax: write `[obj name]` and `[obj setName:x]`, not `obj.name`.
+- No `weak`/`strong`, no atomic properties. Use `retain`, `copy`, `assign`.
+- No lightweight generics (`NSArray<NSString *>`), no subscripting (`array[0]`), no `@import`, no Objective-C++, no `nullable`/`nonnull`.
+- No class extensions (`@interface Foo ()`): declare ivars and properties in the main `@interface`, or use a named category.
+- `BOOL` is an `int`. `unichar` is 32 bit (UTF-32). `char *` is UTF-8.
+- `Protocol` is not an object; protocols are IDs like selectors (`PROTOCOL`).
+- Use `mulle_printf` instead of `NSLog`.
+- Subclass `MulleObject` in examples (it is part of MulleObjC).
+- Code style: a space after the opening parenthesis, `return( x);`, aligned declarations.
+- Thread-affine objects (TAO): every object has a thread affinity. With `-fobjc-tao` (opt-in, used for debug builds) a message from another thread fails with an assertion or exception at the call site. Shared objects adopt `<MulleObjCThreadSafe>`; objects moved between threads use `-mulleRelinquishAccess` (sender) and `-mulleGainAccess` (receiver). All files of a program must agree on `-fobjc-tao`.
+
+## Technical facts
+
+- The runtime compiles as C11. The optional `mulle-metaabi-call.h` conveniences need C23 (or any compiler with `__VA_OPT__`).
+- Classes, selectors and protocols are hashed IDs, not names. No linker fixups, so static linking works.
+- No global lock except while loading code; `+initialize` locks per class. Message sending does not lock.
+- Method arguments beyond `self` and `_cmd` are passed as one pointer `_param` to a struct (metaabi).
+- Inlinable method calls; "fast" classes and methods for hot paths.
+- `retain`/`release` are built into the runtime and cannot be overridden.
+- `isa` is stored in front of the instance, not inside it.
+- The runtime is unloadable: it can remove all classes, caches and remaining objects, so Objective-C plugins can be unloaded and reloaded. Several runtimes can coexist in separate "universes".
+- Objects are allocated through a replaceable `struct mulle_allocator`.
+- `mulle-clang --mulle-objc-emit-c file.m -o file.c` translates Objective-C to C that needs only the runtime and a C compiler.
+- Requirements: a 32-bit or larger CPU, more than 4 MB RAM. Foundation as shared libraries is about 2.5 MB, the runtime alone about 0.5 MB.
+
+## Minimal program
+
+```objc
+#import <MulleObjC/MulleObjC.h>
+
+@interface Hello : MulleObject
++ (void) print;
+@end
+
+@implementation Hello
++ (void) print
+{
+   mulle_printf( "Hello, mulle-objc\n");
+}
+@end
+
+int main( void)
+{
+   [Hello print];
+   return( 0);
+}
+```
+
+Build with the `CMakeLists.txt` from the homepage quick start (it uses cmake FetchContent to get mulle-core, mulle-core-all-load, mulle-objc-runtime, MulleObjC and MulleObjC-startup from git):
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=mulle-clang
+cmake --build build --parallel
+./build/hello-mulle-objc
+```
+
+## Docs
+
+- [De Re mulle-objc](https://www.mulle-kybernetik.com/de-re-mulle-objc/): developer guide, start here
+- [Differences to Objective-C 2.0](https://www.mulle-kybernetik.com/de-re-mulle-objc/differences.html): read before writing code
+- [AI prompts](https://www.mulle-kybernetik.com/de-re-mulle-objc/prompts.html): instructions for AI assistants
+- [Cheatsheet](https://www.mulle-kybernetik.com/de-re-mulle-objc/cheatsheet.html): one compiling file with every construct
+- [Whole guide as one page](https://www.mulle-kybernetik.com/de-re-mulle-objc/book.html)
+- [The runtime in plain C](https://github.com/mulle-objc/mulle-objc-runtime/blob/master/book/chapter0-introduction.md)
+- [Objective-C Runtime in Pictures](https://www.mulle-kybernetik.com/objc-runtime-in-pictures/)
+- [Design articles](https://www.mulle-kybernetik.com/mulle-objc)
+
+## Code
+
+- [mulle-objc-runtime](https://github.com/mulle-objc/mulle-objc-runtime): the runtime
+- [MulleObjC](https://github.com/mulle-objc/MulleObjC): root classes (NSObject, MulleObject, NSThread, NSInvocation, ...)
+- [MulleFoundation](https://github.com/MulleFoundation): Foundation classes
+- [MulleWeb](https://github.com/MulleWeb): web classes
+- [mulle-core](https://github.com/mulle-core): C libraries under the runtime (allocator, containers, threads, unicode)
+- [mulle-cc](https://github.com/mulle-cc): mulle-clang compiler and mulle-gdb debugger
+- [mulle-sde](https://github.com/mulle-sde): dependency, build and test tool
+- [foundation-developer](https://github.com/MulleFoundation/foundation-developer#install): install instructions
+
+## Optional
+
+- [Discord](https://discord.gg/5PAnRR28aM)
+- [Issues](https://github.com/mulle-objc/mulle-objc.github.io/issues)
