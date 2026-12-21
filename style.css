@@ -147,8 +147,17 @@ code { font-size: 0.9em; color: var(--accent); }
 }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
 
-/* keep the GitHub button pinned to the right edge of the nav */
-.nav > .btn { margin-left: auto; }
+.nav-actions {
+   margin-left: auto;
+   display: flex;
+   align-items: center;
+   gap: 0.6rem;
+}
+.prompt-install-btn {
+   border: 0;
+   cursor: pointer;
+   font-family: inherit;
+}
 
 /* ----------------------------------------------------------------- buttons */
 .btn {
@@ -260,14 +269,6 @@ code { font-size: 0.9em; color: var(--accent); }
    font-size: 1.05rem;
 }
 .hero-sub strong { color: var(--text); }
-
-.hero-actions {
-   position: relative;
-   display: flex;
-   justify-content: center;
-   gap: 0.9rem;
-   flex-wrap: wrap;
-}
 
 /* --------------------------------------------------------------- code box */
 pre {
@@ -542,13 +543,19 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 .gallery-main .gallery-text strong { font-size: 1.15rem; color: var(--accent); }
 .gallery-main .gallery-text span   { font-size: 0.95rem; }
 
+/* the main guide only gets its 2x2 slot while the grid is four wide. At two
+   columns "span 2" means the entire row, which made the cover grow from ~434px
+   at 933px viewport to the full grid width (~797px at 845px) as the window
+   shrank -- it must never get bigger, so it becomes an ordinary tile here. */
 @media (max-width: 900px) {
    .gallery { grid-template-columns: repeat(2, 1fr); }
-   .gallery-main { grid-row: auto; }
-}
-@media (max-width: 520px) {
-   .gallery { grid-template-columns: 1fr; }
    .gallery-main { grid-column: auto; grid-row: auto; }
+}
+/* collapse to one column only once two-up would leave a card narrower than
+   ~190px: 2 * 190 + 16 (gap) + 48 (section padding) = 444px. The old 520px
+   breakpoint fired while the cards still had 228px of room. */
+@media (max-width: 444px) {
+   .gallery { grid-template-columns: 1fr; }
 }
 
 /* ----------------------------------------------------------------- modules */
@@ -597,24 +604,7 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
    background: transparent;
 }
 
-/* --------------------------------------------------------------- quick start */
-.steps {
-   list-style: none;
-   margin: 0;
-   padding: 0;
-   display: grid;
-   gap: 1.5rem;
-}
-.steps li,
-.steps pre { min-width: 0; }
-
-.steps li h3 {
-   display: flex;
-   align-items: center;
-   gap: 0.7rem;
-   margin: 0 0 0.7rem;
-   font-size: 1.03rem;
-}
+/* ------------------------------------------------------------------- steps */
 .step-num {
    display: inline-flex;
    align-items: center;
@@ -628,12 +618,11 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
    font-weight: 700;
    color: var(--accent);
 }
-.steps pre { max-width: 660px; }
 
 .section-note { margin-top: 2rem; color: var(--faint); font-size: 0.92rem; }
 
 /* -------------------------------------------------------------- platforms */
-.platform-list { display: grid; gap: 0.7rem; }
+.platform-list { display: grid; gap: 0.7rem; margin-top: 1.5rem; }
 
 .platform {
    display: flex;

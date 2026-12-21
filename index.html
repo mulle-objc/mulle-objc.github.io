@@ -66,11 +66,13 @@
          <li><a href="#guide">Guides</a></li>
          <li><a href="#why">Why</a></li>
          <li><a href="#inside">Ecosystem</a></li>
-         <li><a href="#quick-start">Quick start</a></li>
-         <li><a href="#platforms">Platforms</a></li>
+         <li><a href="install.html">Install</a></li>
          <li><a href="#support">Support</a></li>
       </ul>
-      <a class="btn btn-small btn-outline" href="https://github.com/mulle-objc" rel="noopener">GitHub ↗</a>
+      <div class="nav-actions">
+         <button class="btn btn-small btn-primary prompt-install-btn" type="button" data-prompt-install title="Copy the AI install prompt">prompt install</button>
+         <a class="btn btn-small btn-outline" href="https://github.com/mulle-objc" rel="noopener">GitHub ↗</a>
+      </div>
    </nav>
 </header>
 
@@ -88,12 +90,6 @@
          Objective-C: compiler, runtime and Foundation, written in C. It runs
          wherever C runs and is <strong>BSD-licensed</strong>.
       </p>
-
-      <div class="hero-actions">
-         <a class="btn btn-primary" href="#quick-start">Get started</a>
-         <a class="btn btn-outline" href="https://www.mulle-kybernetik.com/de-re-mulle-objc/" rel="noopener">Read the developer guide</a>
-         <a class="btn btn-outline" href="https://github.com/mulle-objc" rel="noopener">View on GitHub</a>
-      </div>
    </section>
 
    <section class="section" id="guide">
@@ -153,6 +149,24 @@
                <span class="gallery-text">
                   <strong>De Re mulle-sde</strong>
                   <span>Dependencies, builds, tests and project templates.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/de-re-nsthread/" rel="noopener">
+               <img src="pix/guides/de-re-nsthread.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>De Re NSThread</strong>
+                  <span>Thread objects, detached and joinable lifetimes, TAO transfers and thread-safe objects.</span>
+               </span>
+            </a>
+         </li>
+         <li class="gallery-item">
+            <a href="https://www.mulle-kybernetik.com/de-re-debugging/" rel="noopener">
+               <img src="pix/guides/de-re-debugging.jpg" alt="" width="640" height="360" loading="lazy">
+               <span class="gallery-text">
+                  <strong>De Re Debugging</strong>
+                  <span>Traces, Foundation instruments, mulle-gdb, and debugging tools in mulle-sde and MulleUI.</span>
                </span>
             </a>
          </li>
@@ -255,6 +269,27 @@
          The compiler keeps the LLVM license, the debugger GPL3.</p>
          <p><a href="https://www.gnu.org/licenses/bsd.en.html" rel="noopener">Read the BSD license ↗</a></p>
       </aside>
+
+      <div class="platform-list">
+         <div class="platform">
+            <span class="platform-os">Ubuntu</span>
+            <span class="chip">GCC</span>
+            <span class="chip">Clang</span>
+         </div>
+         <div class="platform">
+            <span class="platform-os">macOS</span>
+            <span class="chip">Clang</span>
+            <span class="chip">GCC</span>
+         </div>
+         <div class="platform">
+            <span class="platform-os">Windows</span>
+            <span class="chip">MSVC Win32</span>
+            <span class="chip">MSVC Win64</span>
+            <span class="chip">GCC</span>
+         </div>
+         <p class="platform-note">Built in release (<code>-O3</code>) and debug
+         configurations.</p>
+      </div>
    </section>
 
    <!-- ============ ECOSYSTEM ============ -->
@@ -270,7 +305,7 @@
             <article class="module"><span aria-hidden="true">🏛️</span><a href="https://github.com/MulleFoundation" rel="noopener">MulleFoundation</a><p>Foundation-style classes on top of MulleObjC</p></article>
             <article class="module"><span aria-hidden="true">💎</span><a href="https://github.com/mulle-objc/MulleObjC" rel="noopener">MulleObjC</a><p>Root classes: NSObject, NSThread, NSInvocation, …</p></article>
             <article class="module"><span aria-hidden="true">🕸️</span><a href="https://github.com/MulleWeb" rel="noopener">MulleWeb</a><p>Web classes for the mulle-objc ecosystem</p></article>
-            <article class="module module-soon"><span aria-hidden="true">🖥️</span><a href="https://github.com/mulleui" rel="noopener">MulleUI</a><p>User interface classes (planned)</p></article>
+            <article class="module"><span aria-hidden="true">🖥️</span><a href="https://github.com/mulleui" rel="noopener">MulleUI</a><p>Games, demos and graphic tools</p></article>
             <article class="module module-soon"><span aria-hidden="true">🗂️</span><a href="https://github.com/mulleeof" rel="noopener">MulleEOF</a><p>Enterprise Objects Framework (planned)</p></article>
          </div>
       </div>
@@ -299,159 +334,6 @@
             <article class="module"><span aria-hidden="true">&gt;_</span><a href="https://github.com/mulle-sde" rel="noopener">mulle-sde</a><p>Dependencies, builds and tests from the shell</p></article>
             <article class="module"><span aria-hidden="true">🎩</span><a href="https://github.com/mulle-objc/mulle-objc-developer" rel="noopener">mulle-objc-developer</a><p>mulle-sde developer kit for mulle-objc</p></article>
          </div>
-      </div>
-   </section>
-
-   <!-- ============ QUICK START ============ -->
-   <section class="section" id="quick-start">
-      <h2 class="section-title">Quick start</h2>
-      <p class="section-lead">You need <strong>mulle-clang</strong>,
-      <strong>cmake</strong> and <strong>git</strong>. cmake downloads and
-      builds the runtime and libraries for you.</p>
-
-      <ol class="steps">
-         <li>
-            <h3><span class="step-num">1</span>Install the compiler and tools</h3>
-            <p>You need <code>mulle-clang</code> (the mulle-objc compiler),
-            <code>cmake</code> and <code>git</code>. Download the compiler for
-            your platform from the
-            <a href="https://github.com/mulle-cc/mulle-clang-project/releases#latest" rel="noopener"><strong>latest mulle-clang release</strong></a>.</p>
-         </li>
-         <li>
-            <h3><span class="step-num">2</span>Write a CMakeLists.txt</h3>
-            <p>This bare-bones <code>CMakeLists.txt</code> lets cmake fetch
-            MulleObjC and the libraries underneath it from git while it
-            configures:</p>
-            <pre class="code-scroll"><code><span class="k">cmake_minimum_required</span>( VERSION 3.24...99.99)
-
-<span class="k">project</span>( hello-mulle-objc VERSION 0.1.0 LANGUAGES C)
-
-<span class="k">include</span>( FetchContent)
-
-<span class="k">set</span>( DEPENDENCY_TAG <span class="s">"master"</span> CACHE STRING <span class="s">"dependency branch or tag"</span>)
-
-<span class="k">set</span>( MULLE_TRANSITIVE_LINK_LIBRARIES ON)
-<span class="k">set</span>( MULLE_TRANSITIVE_SOURCE_INCLUDE   ON)
-<span class="k">set</span>( MULLE_TRANSITIVE_LINKER_FLAGS     ON)
-
-<span class="k">string</span>( TOUPPER <span class="s">"${CMAKE_BUILD_TYPE}"</span> CONFIG)
-<span class="k">if</span>( CONFIG STREQUAL <span class="s">"DEBUG"</span>)
-   <span class="k">add_definitions</span>( <span class="s">"-fobjc-tao"</span>)
-<span class="k">else</span>()
-   <span class="k">add_definitions</span>( <span class="s">"-DNS_BLOCK_ASSERTIONS"</span>)
-<span class="k">endif</span>()
-
-<span class="k">set</span>( MULLE_OBJC_DEBUG_SUPPORT OFF CACHE BOOL <span class="s">"mulle-objc debug support"</span>)
-<span class="k">set</span>( CREATE_OBJC_DEPS_INC     OFF CACHE BOOL <span class="s">"objc-deps.inc"</span>)
-<span class="k">set</span>( IDE_SUPPORT OFF CACHE BOOL <span class="s">"mulle-sde IDE helper targets"</span>)
-
-<span class="k">FetchContent_Declare</span>( mulle-core
-   GIT_REPOSITORY https://github.com/mulle-core/mulle-core.git
-   GIT_TAG        <span class="s">"${DEPENDENCY_TAG}"</span>)
-<span class="k">FetchContent_MakeAvailable</span>( mulle-core)
-<span class="k">include_directories</span>( SYSTEM <span class="s">"${mulle-core_SOURCE_DIR}/src"</span>)
-
-<span class="k">FetchContent_Declare</span>( mulle-core-all-load
-   GIT_REPOSITORY https://github.com/mulle-core/mulle-core-all-load.git
-   GIT_TAG        <span class="s">"${DEPENDENCY_TAG}"</span>)
-<span class="k">FetchContent_MakeAvailable</span>( mulle-core-all-load)
-<span class="k">include_directories</span>( SYSTEM <span class="s">"${mulle-core-all-load_SOURCE_DIR}/src"</span>)
-
-<span class="k">FetchContent_Declare</span>( mulle-objc-runtime
-   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-runtime.git
-   GIT_TAG        <span class="s">"${DEPENDENCY_TAG}"</span>)
-<span class="k">FetchContent_MakeAvailable</span>( mulle-objc-runtime)
-
-<span class="k">include_directories</span>( SYSTEM <span class="s">"${CMAKE_BINARY_DIR}/include"</span>)
-
-<span class="k">FetchContent_Declare</span>( MulleObjC
-   GIT_REPOSITORY https://github.com/mulle-objc/MulleObjC.git
-   GIT_TAG        <span class="s">"${DEPENDENCY_TAG}"</span>)
-<span class="k">FetchContent_MakeAvailable</span>( MulleObjC)
-
-<span class="k">FetchContent_Declare</span>( MulleObjC-startup
-   GIT_REPOSITORY https://github.com/mulle-objc/MulleObjC-startup.git
-   GIT_TAG        <span class="s">"${DEPENDENCY_TAG}"</span>)
-<span class="k">FetchContent_MakeAvailable</span>( MulleObjC-startup)
-
-<span class="k">set</span>( CMAKE_RUNTIME_OUTPUT_DIRECTORY <span class="s">"${CMAKE_BINARY_DIR}"</span>)
-<span class="k">add_executable</span>( hello-mulle-objc src/main.m)
-<span class="k">target_link_libraries</span>( hello-mulle-objc
-   <span class="s">"$&lt;LINK_LIBRARY:WHOLE_ARCHIVE,MulleObjC&gt;"</span>
-   <span class="s">"$&lt;LINK_LIBRARY:WHOLE_ARCHIVE,MulleObjC-startup&gt;"</span>)
-
-<span class="k">if</span>( WIN32)
-   <span class="k">target_link_options</span>( hello-mulle-objc PRIVATE <span class="s">"SHELL:LINKER:--export-all-symbols"</span>)
-<span class="k">elseif</span>( APPLE)
-   <span class="k">target_link_options</span>( hello-mulle-objc PRIVATE
-      <span class="s">"SHELL:LINKER:-exported_symbol,___register_mulle_objc_universe"</span>
-      <span class="s">"SHELL:LINKER:-exported_symbol,_mulle_atinit"</span>
-      <span class="s">"SHELL:LINKER:-exported_symbol,_mulle_atexit"</span>)
-<span class="k">else</span>()
-   <span class="k">target_link_options</span>( hello-mulle-objc PRIVATE <span class="s">"SHELL:LINKER:--export-dynamic"</span>)
-<span class="k">endif</span>()</code></pre>
-            <p>And your program in <code>src/main.m</code>:</p>
-            <pre><code><span class="k">#import</span> &lt;MulleObjC/MulleObjC.h&gt;
-
-<span class="k">@interface</span> Hello : MulleObject
-<span class="k">+</span> (void) print;
-<span class="k">@end</span>
-
-<span class="k">@implementation</span> Hello
-<span class="k">+</span> (void) print
-{
-   mulle_printf( <span class="s">"Hello, mulle-objc\n"</span>);
-}
-<span class="k">@end</span>
-
-<span class="k">int</span> main( void)
-{
-   [Hello print];
-   <span class="k">return</span>( 0);
-}</code></pre>
-         </li>
-         <li>
-            <h3><span class="step-num">3</span>Build and run</h3>
-            <p>The first run downloads and compiles the dependencies; later
-            builds only recompile your code:</p>
-            <pre><code><span class="p">$</span> cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-      -DCMAKE_C_COMPILER=mulle-clang
-<span class="p">$</span> cmake --build build --parallel
-<span class="p">$</span> ./build/hello-mulle-objc</code></pre>
-         </li>
-      </ol>
-
-      <p class="section-note">For larger projects,
-      <a href="https://github.com/mulle-sde" rel="noopener">mulle-sde</a>
-      manages dependencies, build environments and tests.</p>
-   </section>
-
-   <!-- ============ GUIDES ============ -->
-   <!-- ============ PLATFORMS ============ -->
-   <section class="section" id="platforms">
-      <h2 class="section-title">Builds everywhere, every push</h2>
-      <p class="section-lead">CI compiles the runtime on every platform and
-      compiler below, in release and debug, on each commit.</p>
-
-      <div class="platform-list">
-         <div class="platform">
-            <span class="platform-os">Ubuntu</span>
-            <span class="chip">GCC</span>
-            <span class="chip">Clang</span>
-         </div>
-         <div class="platform">
-            <span class="platform-os">macOS</span>
-            <span class="chip">Clang</span>
-            <span class="chip">GCC</span>
-         </div>
-         <div class="platform">
-            <span class="platform-os">Windows</span>
-            <span class="chip">MSVC Win32</span>
-            <span class="chip">MSVC Win64</span>
-            <span class="chip">GCC</span>
-         </div>
-         <p class="platform-note">Built in release (<code>-O3</code>) and debug
-         configurations.</p>
       </div>
    </section>
 
@@ -514,5 +396,6 @@
    </div>
 </footer>
 
+<script src="prompt-install.js"></script>
 </body>
 </html>

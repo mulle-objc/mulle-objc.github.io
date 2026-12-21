@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+   <title>Install mulle-objc</title>
+   <meta name="description" content="Install mulle-objc: pick a class library (MulleObjC, MulleFoundation, MulleWeb or MulleUI) and a build approach (cmake + git, or mulle-sde), and get the matching instructions.">
+   <meta name="keywords" content="Objective-C, mulle-objc, mulle-clang, install, Homebrew, deb, Debian, Ubuntu, Windows, installer, mingw, cross-compile, cmake, mulle-sde">
+   <meta name="robots" content="index,follow">
+   <meta name="author" content="Mulle kybernetiK (Nat!)">
+
+   <!-- social -->
+   <meta property="og:title" content="Install mulle-objc">
+   <meta property="og:description" content="Install mulle-clang (Homebrew, .deb package, from source, or a Windows setup), then set up a project with cmake + git or mulle-sde.">
+   <meta property="og:type" content="article">
+   <meta property="og:url" content="https://mulle-objc.github.io/install.html">
+   <meta property="og:site_name" content="mulle-objc">
+   <meta property="og:image" content="https://mulle-objc.github.io/pix/social-banner.jpg">
+   <meta property="og:logo" content="https://mulle-objc.github.io/pix/mulle-objc-logo-opaque-48x48.png">
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="twitter:title" content="Install mulle-objc">
+   <meta name="twitter:description" content="Install mulle-clang (Homebrew, .deb package, from source, or a Windows setup), then set up a project with cmake + git or mulle-sde.">
+   <meta name="twitter:site" content="@mulle_nat">
+   <meta name="twitter:creator" content="@mulle_nat">
+   <meta name="twitter:image" content="https://mulle-objc.github.io/pix/social-banner.jpg">
+
+   <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="install.css">
+   <link rel="icon" type="image/png" href="pix/mulle-objc-logo-opaque-48x48.png">
+
+   <link rel="alternate" type="text/markdown" href="llms.txt" title="mulle-objc for AI assistants">
+
+   <!-- structured data; the two steps of this page -->
+   <script type="application/ld+json">
+   {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "Install mulle-objc",
+      "description": "Install the mulle-clang compiler, then set up a mulle-objc project with cmake + git or mulle-sde.",
+      "url": "https://mulle-objc.github.io/install.html",
+      "tool": [
+         { "@type": "HowToTool", "name": "mulle-clang" },
+         { "@type": "HowToTool", "name": "cmake" },
+         { "@type": "HowToTool", "name": "git" }
+      ],
+      "step": [
+         {
+            "@type": "HowToStep",
+            "name": "Install the compiler",
+            "text": "Install mulle-clang with Homebrew on macOS, from a .deb package on Debian or Ubuntu, build it from source, or run the Windows setup.",
+            "url": "https://mulle-objc.github.io/install.html#step-1"
+         },
+         {
+            "@type": "HowToStep",
+            "name": "Set up the project",
+            "text": "Pick a class library (MulleObjC, MulleFoundation, MulleWebFoundation or MulleUI) and a build approach (cmake + git, or mulle-sde).",
+            "url": "https://mulle-objc.github.io/install.html#step-2"
+         }
+      ]
+   }
+   </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+   <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+         <span class="brand-mark" aria-hidden="true">[C]</span>
+         <span class="brand-name">mulle-objc</span>
+      </a>
+      <div class="nav-actions">
+         <button class="btn btn-small btn-primary prompt-install-btn" type="button" data-prompt-install title="Copy the AI install prompt">prompt install</button>
+         <a class="btn btn-small btn-outline" href="index.html">← Home</a>
+      </div>
+   </nav>
+</header>
+
+<main id="main">
+
+   <section class="section" id="install">
+      <h1 class="section-title">Install mulle-objc</h1>
+      <p class="section-lead">Pick a class library and a build approach. The
+      instructions below update to match. The compiler is the same either
+      way, so start there.</p>
+
+      <p class="release-line">
+         Current release <strong>0.31.1</strong> ·
+         <a href="https://www.mulle-kybernetik.com/weblog/2026/mulle_objc_0_31_1_release.html" rel="noopener">release notes ↗</a>
+      </p>
+
+      <!-- ================= STEP 1: compiler (always shown) ============== -->
+      <div class="install-step" id="step-1">
+         <h2><span class="step-num">1</span>Install the compiler</h2>
+         <p>Every path needs <code>mulle-clang</code>, the mulle-objc compiler —
+         a clang fork — plus <code>cmake</code> and <code>git</code>. Pick your
+         platform below for the matching package.</p>
+
+         <div class="os-picker" id="os">
+            <div class="os-tabs" role="tablist" aria-label="Operating system">
+               <label><input type="radio" name="os" value="macos" checked>
+                  <span class="os-tab">macOS</span></label>
+               <label><input type="radio" name="os" value="linux">
+                  <span class="os-tab">Linux</span></label>
+               <label><input type="radio" name="os" value="windows">
+                  <span class="os-tab">Windows</span></label>
+               <label><input type="radio" name="os" value="cross">
+                  <span class="os-tab">Linux → Windows</span></label>
+            </div>
+
+            <!-- method tabs; each shows only for its OS -->
+            <div class="method-tabs" role="tablist" aria-label="Install method">
+               <label class="m-macos"><input type="radio" name="method" value="brew" checked>
+                  <span class="os-tab os-tab-sm">Homebrew</span></label>
+               <label class="m-linux"><input type="radio" name="method" value="deb">
+                  <span class="os-tab os-tab-sm">.deb package</span></label>
+               <label class="m-macos m-linux"><input type="radio" name="method" value="source">
+                  <span class="os-tab os-tab-sm">from source</span></label>
+            </div>
+
+            <!-- distro + codename tabs; show only for Linux + .deb -->
+            <div class="deb-tabs" role="tablist" aria-label="Distribution">
+               <label class="dd"><input type="radio" name="distro" value="debian" checked>
+                  <span class="os-tab os-tab-sm">Debian</span></label>
+               <label class="dd"><input type="radio" name="distro" value="ubuntu">
+                  <span class="os-tab os-tab-sm">Ubuntu</span></label>
+            </div>
+            <div class="deb-tabs" role="tablist" aria-label="Release">
+               <label class="d-debian"><input type="radio" name="codename" value="bookworm" checked>
+                  <span class="os-tab os-tab-sm">12 · bookworm</span></label>
+               <label class="d-debian"><input type="radio" name="codename" value="trixie">
+                  <span class="os-tab os-tab-sm">13 · trixie</span></label>
+               <label class="d-debian"><input type="radio" name="codename" value="forky">
+                  <span class="os-tab os-tab-sm">14 · forky</span></label>
+               <label class="d-ubuntu"><input type="radio" name="codename" value="ubuntu22.04">
+                  <span class="os-tab os-tab-sm">22.04 · jammy</span></label>
+               <label class="d-ubuntu"><input type="radio" name="codename" value="ubuntu24.04">
+                  <span class="os-tab os-tab-sm">24.04 · noble</span></label>
+               <label class="d-ubuntu"><input type="radio" name="codename" value="ubuntu26.04">
+                  <span class="os-tab os-tab-sm">26.04</span></label>
+            </div>
+
+            <div class="os-panel">
+               <div class="os-variant" data-m="brew">
+                  <pre><code><span class="cmd">brew install mulle-objc/software/mulle-clang-project</span></code></pre>
+               </div>
+               <div class="os-variant" data-m="source" data-os="macos">
+                  <pre class="code-scroll"><code><span class="cmd">git clone --branch 23.1.7.1 --depth 1 https://github.com/mulle-cc/mulle-clang-project.git</span><span class="cmd">cd mulle-clang-project</span><span class="cmd">PREFIX="$HOME/opt" clang/bin/cmake-ninja.darwin</span><span class="cmd">export PATH="$HOME/opt/mulle-clang-project/latest/bin:$PATH"</span></code></pre>
+               </div>
+               <div class="os-variant" data-m="source" data-os="linux">
+                  <pre class="code-scroll"><code><span class="cmd">git clone --branch 23.1.7.1 --depth 1 https://github.com/mulle-cc/mulle-clang-project.git</span><span class="cmd">cd mulle-clang-project</span><span class="cmd">PREFIX="$HOME/opt" INSTALL_SUDO=false clang/bin/cmake-ninja.linux</span><span class="cmd">export PATH="$HOME/opt/mulle-clang-project/latest/bin:$PATH"</span></code></pre>
+               </div>
+               <div class="os-variant" data-m="windows">
+                  <p>
+                  <a href="https://github.com/mulle-cc/mulle-clang-project/releases/download/23.1.7.2/mulle-clang-23.1.7.2-windows-x64.exe" rel="noopener">mulle-clang-23.1.7.2-windows-x64.exe</a>
+                  — native Windows toolchain: <code>mulle-clang</code>,
+                  <code>mulle-clang-cl</code>, <code>clang-cl</code>, the
+                  mingw-w64 sysroot, compiler-rt, lld and libc++.</p>
+                  <p>Installs into
+                  <code>C:\Program Files\mulle-objc\mulle-clang-project\23.1.7.2</code>,
+                  adds <code>bin</code> to the machine <code>PATH</code> and
+                  registers itself as the LLVM toolset.</p>
+                  <p>Silent install:
+                  <code>mulle-clang-23.1.7.2-windows-x64.exe /VERYSILENT /NORESTART</code></p>
+                  <p>For the cmake + git examples below, use
+                  <code>-DCMAKE_C_COMPILER=mulle-clang-cl</code> and add
+                  <code>-G Ninja</code> to the <code>cmake</code> command.
+                  Ninja ships with Visual Studio and the CMake Windows tools.
+                  The <code>mulle-clang-cl</code> driver links with the MSVC
+                  toolchain, so Visual Studio or Visual Studio Build Tools
+                  with the C++ workload and Windows SDK (MSVC) must be
+                  installed. Run <code>cmake</code> from a Visual Studio
+                  Developer Command Prompt (or after loading
+                  <code>vcvars64.bat</code>) so the MSVC include and library
+                  paths are set. The Microsoft VC++ Redistributable supplies
+                  the runtime DLLs on machines without Visual Studio.</p>
+               </div>
+               <div class="os-variant" data-m="cross">
+                  <p>The same toolchain as a cross compiler: runs on Linux,
+                  emits Windows executables. Nothing to install on the Windows
+                  side.</p>
+                  <pre class="code-scroll"><code><span class="cmd">curl -LO "https://github.com/mulle-cc/mulle-clang-project/releases/download/23.1.7.2/mulle-clang-project-windows-23.1.7.2-jammy-amd64.deb"</span><span class="cmd">sudo apt-get install -y "./mulle-clang-project-windows-23.1.7.2-jammy-amd64.deb"</span><span class="cmd">export PATH="/opt/mulle-clang-project-windows/latest/bin:$PATH"</span><span class="cmd">x86_64-w64-mingw32-clang hello.c -o hello.exe</span></code></pre>
+                  <p>Installs under
+                  <code>/opt/mulle-clang-project-windows</code>, with
+                  <code>latest</code> pointing at the installed version. One
+                  package, four targets: drivers are prefixed
+                  <code>x86_64-w64-mingw32-</code>, i686, armv7 and aarch64 ship
+                  alongside. The file name encodes the build host — Ubuntu
+                  22.04, amd64 here.</p>
+                  <p>Test the output with
+                  <a href="https://www.winehq.org/" rel="noopener">wine</a>:
+                  <code>sudo apt-get install -y wine &amp;&amp; wine hello.exe.</code>
+                  The compiler itself runs natively on Linux.</p>
+               </div>
+               <div class="os-variant deb-cmd" data-cn="bookworm"><pre><code><span class="cmd"><span class="k">arch</span>=$(dpkg --print-architecture)</span><span class="cmd">curl -LO "https://github.com/mulle-cc/mulle-clang-project/releases/download/23.1.7.1/mulle-clang-23.1.7.1-bookworm-${arch}.deb"</span><span class="cmd">sudo apt-get install -y "./mulle-clang-23.1.7.1-bookworm-${arch}.deb"</span></code></pre></div>
+               <div class="os-variant deb-cmd" data-cn="trixie"><pre><code><span class="cmd"><span class="k">arch</span>=$(dpkg --print-architecture)</span><span class="cmd">curl -LO "https://github.com/mulle-cc/mulle-clang-project/releases/download/23.1.7.1/mulle-clang-23.1.7.1-trixie-${arch}.deb"</span><span class="cmd">sudo apt-get install -y "./mulle-clang-23.1.7.1-trixie-${arch}.deb"</span></code></pre></div>
+               <div class="os-variant deb-cmd" data-cn="forky"><pre><code><span class="cmd"><span class="k">arch</span>=$(dpkg --print-architecture)</span><span class="cmd">curl -LO "https://github.com/mulle-cc/mulle-clang-project/releases/download/23.1.7.1/mulle-clang-23.1.7.1-forky-${arch}.deb"</span><span class="cmd">sudo apt-get install -y "./mulle-clang-23.1.7.1-forky-${arch}.deb"</span></code></pre></div>
+               <div class="os-variant deb-cmd" data-cn="ubuntu22.04"><pre><code><span class="cmd"><span class="k">arch</span>=$(dpkg --print-architecture)</span><span class="cmd">curl -LO "https://github.com/mulle-cc/mulle-clang-project/releases/download/23.1.7.1/mulle-clang-23.1.7.1-ubuntu22.04-${arch}.deb"</span><span class="cmd">sudo apt-get install -y "./mulle-clang-23.1.7.1-ubuntu22.04-${arch}.deb"</span></code></pre></div>
+               <div class="os-variant deb-cmd" data-cn="ubuntu24.04"><pre><code><span class="cmd"><span class="k">arch</span>=$(dpkg --print-architecture)</span><span class="cmd">curl -LO "https://github.com/mulle-cc/mulle-clang-project/releases/download/23.1.7.1/mulle-clang-23.1.7.1-ubuntu24.04-${arch}.deb"</span><span class="cmd">sudo apt-get install -y "./mulle-clang-23.1.7.1-ubuntu24.04-${arch}.deb"</span></code></pre></div>
+               <div class="os-variant deb-cmd" data-cn="ubuntu26.04"><pre><code><span class="cmd"><span class="k">arch</span>=$(dpkg --print-architecture)</span><span class="cmd">curl -LO "https://github.com/mulle-cc/mulle-clang-project/releases/download/23.1.7.1/mulle-clang-23.1.7.1-ubuntu26.04-${arch}.deb"</span><span class="cmd">sudo apt-get install -y "./mulle-clang-23.1.7.1-ubuntu26.04-${arch}.deb"</span></code></pre></div>
+            </div>
+         </div>
+      </div>
+
+      <!-- ================= STEP 2: pick, output appears below ========== -->
+      <div class="install-step" id="step-2">
+         <h2><span class="step-num">2</span>Set up the project</h2>
+
+         <div class="picker" id="picker">
+
+            <fieldset class="choice">
+               <legend>Class library</legend>
+               <label><input type="radio" name="lib" value="objc">
+                  <span class="opt"><strong>MulleObjC</strong>
+                  <small>Root classes only — NSObject / MulleObject. The smallest base. Recommended for games, graphic demos and mostly C executables.</small></span></label>
+               <label><input type="radio" name="lib" value="foundation" checked>
+                  <span class="opt"><strong>MulleFoundation</strong>
+                  <small>Strings, arrays, dictionaries, dates — the everyday Foundation.</small></span></label>
+               <label><input type="radio" name="lib" value="web">
+                  <span class="opt"><strong>MulleWebFoundation</strong>
+                  <small>HTTP, JSON and web classes, on top of MulleFoundation.</small></span></label>
+               <label><input type="radio" name="lib" value="mulleui">
+                  <span class="opt"><strong>MulleUI</strong>
+                  <small>Games, demos and graphic tools — applications, windows, views and drawing via <code>mulle-ui-developer</code>.</small></span></label>
+            </fieldset>
+
+            <fieldset class="choice">
+               <legend>Build approach</legend>
+               <label><input type="radio" name="build" value="cmake" checked>
+                  <span class="opt"><strong>cmake + git</strong>
+                  <small>Just cmake and git. Dependencies via FetchContent. No extra tooling.</small></span></label>
+               <label><input type="radio" name="build" value="sde">
+                  <span class="opt"><strong>mulle-sde</strong>
+                  <small>Managed dependencies, environments and tests. Best once a project grows or when you need to edit dependencies. On Windows, requires WSL.</small></span></label>
+            </fieldset>
+         </div>
+
+         <!-- generated output of the two choices above -->
+         <div class="recipe">
+         <!-- ---- shared mulle-sde install, shown for any sde selection ---- -->
+         <div class="sde-setup">
+            <h3>Install mulle-sde with the Mulle developer kits</h3>
+            <p>Bare mulle-sde only ships plain C and C++ templates. The
+            MulleObjC, MulleFoundation, MulleWebFoundation and MulleUI
+            project templates come from the matching developer kits:
+            <a href="https://github.com/MulleUI/mulle-ui-developer" rel="noopener">mulle-ui-developer</a>,
+            <a href="https://github.com/MulleWeb/mulle-web-developer" rel="noopener">mulle-web-developer</a>,
+            <a href="https://github.com/MulleFoundation/foundation-developer" rel="noopener">foundation-developer</a>,
+            <a href="https://github.com/mulle-objc/mulle-objc-developer" rel="noopener">mulle-objc-developer</a>
+            and their C/Core dependencies. Install them together with
+            mulle-sde:</p>
+            <pre class="code-scroll"><code><span class="cmd">curl -L -O 'https://raw.githubusercontent.com/mulle-sde/mulle-sde/master/bin/installer-all' &amp;&amp; \
+chmod 755 installer-all &amp;&amp; \
+sudo OTHER_PROJECTS="MulleUI/mulle-ui-developer;latest \
+MulleWeb/mulle-web-developer;latest \
+MulleFoundation/foundation-developer;latest \
+MulleFoundation/mulle-foundation-developer;latest \
+mulle-objc/mulle-objc-developer;latest \
+mulle-core/mulle-core-developer;latest \
+mulle-c/mulle-c-developer;latest" \
+SDE_PROJECTS="mulle-sde-developer;latest \
+mulle-test;latest" \
+./installer-all /usr/local</span></code></pre>
+            <p>Without <code>sudo</code>, install into your home instead
+            with <code>./installer-all ~ no</code>, then put
+            <code>${HOME}/bin</code> on your <code>PATH</code>. On Windows,
+            run this inside WSL.</p>
+            <p>Some developer kits are also packaged for Homebrew and
+            Debian/Ubuntu; use the package manager commands in the linked
+            kit READMEs if you prefer. The script above works everywhere
+            and includes the complete set.</p>
+         </div>
+
+         <!-- ---- mulle-sde variants ---- -->
+         <div class="variant" data-build="sde" data-lib="objc">
+            <p>With mulle-sde and the Mulle developer kits installed, create
+            a project wired to MulleObjC:</p>
+            <pre><code><span class="cmd">mulle-sde init -m mulle-objc/objc-developer executable</span><span class="cmd">mulle-sde craft</span><span class="cmd">mulle-sde run</span></code></pre>
+         </div>
+         <div class="variant" data-build="sde" data-lib="foundation">
+            <p>With mulle-sde and the Mulle developer kits installed, create
+            a project wired to MulleFoundation:</p>
+            <pre><code><span class="cmd">mulle-sde init -m foundation/objc-developer executable</span><span class="cmd">mulle-sde craft</span><span class="cmd">mulle-sde run</span></code></pre>
+         </div>
+         <div class="variant" data-build="sde" data-lib="web">
+            <p>With mulle-sde and the Mulle developer kits installed, create
+            a project wired to MulleWebFoundation:</p>
+            <pre><code><span class="cmd">mulle-sde init -m mulle-web/webserver-developer executable</span><span class="cmd">mulle-sde craft</span><span class="cmd">mulle-sde run</span></code></pre>
+         </div>
+         <div class="variant" data-build="sde" data-lib="mulleui">
+            <p>With mulle-sde and the Mulle developer kits installed, create
+            a MulleUI game project:</p>
+            <pre><code><span class="cmd">mulle-sde init -m mulle-ui/game-developer -e opencode executable</span><span class="cmd">mulle-sde craft</span><span class="cmd">mulle-sde run</span></code></pre>
+            <p>For an app use <code>mulle-ui/app-developer</code>; for a
+            minimal demo use <code>mulle-ui/demo-developer</code>.</p>
+         </div>
+
+         <!-- ---- cmake + git variants ---- -->
+         <div class="variant" data-build="cmake" data-lib="objc">
+            <p>With
+            <a href="https://cmake.org/" rel="noopener">cmake</a> and
+            <a href="https://git-scm.com/" rel="noopener">git</a> installed,
+            clone the example and build. cmake fetches MulleObjC and the
+            libraries under it. Subclass
+            <code>MulleObject</code>:</p>
+            <pre class="code-scroll"><code><span class="cmd">git clone -b MulleObjC https://github.com/mulle-objc/cmake-git-only-example hello</span><span class="cmd">cd hello</span><span class="cmd">cmake -S . -B kitchen -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=mulle-clang</span><span class="cmd">cmake -B kitchen --parallel</span></code></pre>
+         </div>
+         <div class="variant" data-build="cmake" data-lib="foundation">
+            <p>With
+            <a href="https://cmake.org/" rel="noopener">cmake</a> and
+            <a href="https://git-scm.com/" rel="noopener">git</a> installed,
+            clone the example and build.</p>
+            <pre class="code-scroll"><code><span class="cmd">git clone -b MulleFoundation https://github.com/mulle-objc/cmake-git-only-example hello</span><span class="cmd">cd hello</span><span class="cmd">cmake -S . -B kitchen -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=mulle-clang</span><span class="cmd">cmake -B kitchen --parallel</span></code></pre>
+         </div>
+         <div class="variant" data-build="cmake" data-lib="web">
+            <p>With
+            <a href="https://cmake.org/" rel="noopener">cmake</a> and
+            <a href="https://git-scm.com/" rel="noopener">git</a> installed,
+            clone the example and build.</p>
+            <pre class="code-scroll"><code><span class="cmd">git clone -b MulleWebFoundation https://github.com/mulle-objc/cmake-git-only-example hello</span><span class="cmd">cd hello</span><span class="cmd">cmake -S . -B kitchen -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=mulle-clang</span><span class="cmd">cmake -B kitchen --parallel</span></code></pre>
+         </div>
+         <div class="variant" data-build="cmake" data-lib="mulleui">
+            <p>MulleUI projects are set up with the
+            <a href="https://github.com/MulleUI/mulle-ui-developer" rel="noopener">mulle-ui-developer</a>
+            extension and mulle-sde. Pick the <strong>mulle-sde</strong> build
+            approach above. On Windows this requires WSL.</p>
+         </div>
+      </div>
+      </div>
+
+      <p class="section-note">Prefer to read it in prose? The
+      <a href="https://www.mulle-kybernetik.com/de-re-mulle-objc/hello.html" rel="noopener">developer guide</a>
+      walks through a first project step by step.</p>
+   </section>
+
+</main>
+
+<footer class="site-footer">
+   <div class="footer-grid">
+      <div>
+         <p class="footer-brand">[C] mulle-objc</p>
+         <p>The mulle-objc Community — <strong>#MakeObjCGreatAgain</strong>.
+         By <a href="https://mulle-kybernetik.com/weblog" rel="noopener">Nat! (Mulle kybernetiK)</a>.</p>
+      </div>
+   </div>
+</footer>
+
+<script src="prompt-install.js"></script>
+</body>
+</html>

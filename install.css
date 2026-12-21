@@ -1,0 +1,238 @@
+/* install.html — experimental install page.
+   CSS-only recipe switching via :has() on the picker form. */
+
+.release-line {
+   margin: -1.4rem 0 2.4rem;
+   color: var(--muted);
+   font-size: 0.95rem;
+}
+.release-line strong { color: var(--accent); font-family: var(--font-mono); }
+
+.install-step { margin: 0 0 2.6rem; }
+.install-step > h2 {
+   display: flex;
+   align-items: center;
+   margin: 0 0 1rem;
+   font-size: 1.15rem;
+}
+.step-num {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 1.6rem;
+   height: 1.6rem;
+   margin-right: 0.6rem;
+   border: 1px solid var(--line-strong);
+   border-radius: 50%;
+   font-family: var(--font-mono);
+   font-size: 0.85rem;
+   color: var(--accent);
+   flex: none;
+}
+
+/* ---- compiler install: pick OS, then a method valid for that OS ---- */
+.os-picker { margin: 0; }
+.os-tabs, .method-tabs {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.5rem;
+}
+.os-tabs { margin-bottom: 0.6rem; }
+.method-tabs { margin-bottom: 1rem; }
+.os-tabs input, .method-tabs input { position: absolute; opacity: 0; }
+.os-tab {
+   display: block;
+   padding: 0.5rem 1.1rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--panel);
+   font-size: 0.92rem;
+   cursor: pointer;
+   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.os-tab-sm { padding: 0.38rem 0.8rem; font-size: 0.85rem; color: var(--muted); }
+.os-tabs label:hover .os-tab,
+.method-tabs label:hover .os-tab { border-color: var(--line-strong); }
+.os-tabs input:checked + .os-tab {
+   border-color: var(--accent);
+   background: var(--panel-hover);
+   color: var(--accent);
+   box-shadow: inset 0 0 0 1px var(--accent);
+}
+/* the effective method can differ from the checked radio, when the checked one
+   belongs to the other OS; highlight the chip that is actually in force */
+.method-tabs input:checked + .os-tab,
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)) .method-tabs label:has(input[value="deb"]) .os-tab,
+#os:has(input[name="os"][value="macos"]:checked):not(:has(input[name="method"][value="brew"]:checked)):not(:has(input[name="method"][value="source"]:checked)) .method-tabs label:has(input[value="brew"]) .os-tab {
+   border-color: var(--warm);
+   color: var(--warm);
+   box-shadow: inset 0 0 0 1px var(--warm);
+}
+.os-tabs input:focus-visible + .os-tab,
+.method-tabs input:focus-visible + .os-tab { outline: 2px solid var(--warm); outline-offset: 2px; }
+
+/* method tabs are hidden unless their OS is selected */
+.method-tabs label { display: none; }
+#os:has(input[name="os"][value="macos"]:checked)   .method-tabs label.m-macos,
+#os:has(input[name="os"][value="linux"]:checked)   .method-tabs label.m-linux { display: block; }
+#os:has(input[name="os"][value="windows"]:checked) .method-tabs,
+#os:has(input[name="os"][value="cross"]:checked) .method-tabs { display: none; }
+
+/* distro + codename tab rows: only for Linux + .deb */
+.deb-tabs {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.5rem;
+   margin-bottom: 0.6rem;
+}
+.deb-tabs input { position: absolute; opacity: 0; }
+.deb-tabs label { display: none; }
+.deb-tabs label:hover .os-tab { border-color: var(--line-strong); }
+.deb-tabs input:checked + .os-tab {
+   border-color: var(--warm);
+   color: var(--warm);
+   box-shadow: inset 0 0 0 1px var(--warm);
+}
+.deb-tabs input:focus-visible + .os-tab { outline: 2px solid var(--warm); outline-offset: 2px; }
+
+/* Linux has exactly two methods: the .deb package and "from source". So the
+   deb branch is "Linux and not source", not "Linux and deb is checked": the
+   method radio can still be on Homebrew, left over from the macOS tab. Gating
+   on the negative keeps the distro/codename rows and the command in sync. */
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)) .deb-tabs label.dd { display: block; }
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="debian"]:checked) .deb-tabs label.d-debian,
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="ubuntu"]:checked) .deb-tabs label.d-ubuntu { display: block; }
+
+/* the panel is just a wrapper now; the <pre> is the only visible box */
+.os-panel { margin-top: 0.2rem; }
+.os-variant { display: none; }
+.os-variant p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.os-variant pre { margin: 0; }
+/* the Windows and Linux→Windows panels have several paragraphs; the reset
+   above is for the single-paragraph panels, so restore the separation */
+.os-variant p + p,
+.os-variant p + pre,
+.os-variant pre + p { margin-top: 0.6rem; }
+/* shell prompt as a non-selectable marker, so copy/paste omits the "$ " */
+.cmd { display: block; line-height: 1.35; }
+.cmd::before {
+   content: "$ ";
+   color: var(--blue);
+   user-select: none;
+   -webkit-user-select: none;
+}
+/* deb commands wrap rather than scroll, to avoid a scrollbar track */
+.deb-cmd pre { white-space: pre-wrap; word-break: break-all; }
+
+/* macOS/Windows/cross and the source path: show by OS + method. "from source"
+   is per platform: cmake-ninja.darwin on macOS, cmake-ninja.linux on Linux.
+   Windows and Linux→Windows have exactly one way each, so no method row. */
+#os:has(input[name="os"][value="macos"]:checked):has(input[name="method"][value="brew"]:checked)   .os-variant[data-m="brew"],
+#os:has(input[name="os"][value="macos"]:checked):has(input[name="method"][value="source"]:checked) .os-variant[data-m="source"][data-os="macos"],
+#os:has(input[name="os"][value="linux"]:checked):has(input[name="method"][value="source"]:checked) .os-variant[data-m="source"][data-os="linux"],
+#os:has(input[name="os"][value="windows"]:checked) .os-variant[data-m="windows"],
+#os:has(input[name="os"][value="cross"]:checked) .os-variant[data-m="cross"] {
+   display: block;
+}
+/* stale-method fallback for macOS */
+#os:has(input[name="os"][value="macos"]:checked):not(:has(input[name="method"][value="brew"]:checked)):not(:has(input[name="method"][value="source"]:checked)) .os-variant[data-m="brew"] {
+   display: block;
+}
+
+/* Linux + .deb: show the command for the chosen distro + codename */
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="debian"]:checked):has(input[name="codename"][value="bookworm"]:checked) .deb-cmd[data-cn="bookworm"],
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="debian"]:checked):has(input[name="codename"][value="trixie"]:checked)   .deb-cmd[data-cn="trixie"],
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="debian"]:checked):has(input[name="codename"][value="forky"]:checked)    .deb-cmd[data-cn="forky"],
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="ubuntu"]:checked):has(input[name="codename"][value="ubuntu22.04"]:checked) .deb-cmd[data-cn="ubuntu22.04"],
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="ubuntu"]:checked):has(input[name="codename"][value="ubuntu24.04"]:checked) .deb-cmd[data-cn="ubuntu24.04"],
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="ubuntu"]:checked):has(input[name="codename"][value="ubuntu26.04"]:checked) .deb-cmd[data-cn="ubuntu26.04"] {
+   display: block;
+}
+/* stale-codename fallback: show the distro's first release */
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="debian"]:checked):not(:has(input[name="codename"][value="bookworm"]:checked)):not(:has(input[name="codename"][value="trixie"]:checked)):not(:has(input[name="codename"][value="forky"]:checked)) .deb-cmd[data-cn="bookworm"],
+#os:has(input[name="os"][value="linux"]:checked):not(:has(input[name="method"][value="source"]:checked)):has(input[name="distro"][value="ubuntu"]:checked):not(:has(input[name="codename"][value="ubuntu22.04"]:checked)):not(:has(input[name="codename"][value="ubuntu24.04"]:checked)):not(:has(input[name="codename"][value="ubuntu26.04"]:checked)) .deb-cmd[data-cn="ubuntu22.04"] {
+   display: block;
+}
+
+.fineprint { margin: 0.8rem 0 0; color: var(--faint); font-size: 0.86rem; }
+
+/* ----------------------------------------------------------- the pickers */
+.picker {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 1.2rem;
+   margin: 0 0 2.6rem;
+}
+.choice {
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   padding: 1.1rem 1.2rem 1.3rem;
+   margin: 0;
+}
+.choice legend {
+   display: flex;
+   align-items: center;
+   padding: 0 0.5rem;
+   font-weight: 700;
+   color: var(--text);
+}
+.choice label {
+   display: block;
+   margin-top: 0.7rem;
+   cursor: pointer;
+}
+.choice input { position: absolute; opacity: 0; }   /* visually hidden, still focusable */
+.opt {
+   display: block;
+   padding: 0.7rem 0.9rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--panel);
+   transition: border-color 0.15s ease, background 0.15s ease;
+}
+.opt strong { display: block; font-size: 0.95rem; }
+.opt small  { display: block; margin-top: 0.2rem; color: var(--muted); font-size: 0.83rem; }
+.choice label:hover .opt { border-color: var(--line-strong); }
+.choice input:checked + .opt {
+   border-color: var(--accent);
+   background: var(--panel-hover);
+   box-shadow: inset 0 0 0 1px var(--accent);
+}
+.choice input:focus-visible + .opt { outline: 2px solid var(--warm); outline-offset: 2px; }
+
+/* ------------------------------------------------------- recipe switching */
+.recipe .variant { display: none; }
+
+/* the mulle-sde install block shows for every mulle-sde recipe */
+.sde-setup {
+   display: none;
+   margin: 0 0 2rem;
+   padding: 1.1rem 1.2rem 1.2rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--panel);
+}
+.sde-setup h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+.sde-setup p { margin: 0 0 0.7rem; }
+.sde-setup p:last-child { margin-bottom: 0; }
+.sde-setup pre { margin: 0 0 0.7rem; }
+#picker:has(input[name="build"][value="sde"]:checked) ~ .recipe .sde-setup {
+   display: block;
+}
+
+/* show only the variant matching both checked radios.
+   the form precedes .recipe, so use a general sibling combinator. */
+#picker:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="objc"]:checked)       ~ .recipe .variant[data-build="cmake"][data-lib="objc"],
+#picker:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="foundation"]:checked) ~ .recipe .variant[data-build="cmake"][data-lib="foundation"],
+#picker:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="web"]:checked)        ~ .recipe .variant[data-build="cmake"][data-lib="web"],
+#picker:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="mulleui"]:checked)     ~ .recipe .variant[data-build="cmake"][data-lib="mulleui"],
+#picker:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="objc"]:checked)         ~ .recipe .variant[data-build="sde"][data-lib="objc"],
+#picker:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="foundation"]:checked)   ~ .recipe .variant[data-build="sde"][data-lib="foundation"],
+#picker:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="web"]:checked)          ~ .recipe .variant[data-build="sde"][data-lib="web"],
+#picker:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="mulleui"]:checked)      ~ .recipe .variant[data-build="sde"][data-lib="mulleui"] {
+   display: block;
+}
+
+@media (max-width: 680px) {
+   .picker { grid-template-columns: 1fr; }
+}
