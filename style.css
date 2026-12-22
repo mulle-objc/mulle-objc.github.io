@@ -270,6 +270,20 @@ code { font-size: 0.9em; color: var(--accent); }
 }
 .hero-sub strong { color: var(--text); }
 
+.hero-cta {
+   position: relative;
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: center;
+   gap: 0.75rem;
+   margin: 0;
+}
+.hero-cta-note {
+   color: var(--muted);
+   font-size: 0.85rem;
+}
+
 /* --------------------------------------------------------------- code box */
 pre {
    position: relative;
@@ -287,6 +301,27 @@ pre code { font-size: inherit; }
 
 /* keep very long listings from dominating the page */
 pre.code-scroll { max-height: 24rem; overflow-y: auto; }
+
+/* copy button added by copy-code.js */
+.code-block { position: relative; }
+.code-block pre { padding-right: 3.8rem; }
+.copy-code-btn {
+   position: absolute;
+   top: 0.55rem;
+   right: 0.6rem;
+   padding: 0.2rem 0.55rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--bg-soft);
+   color: var(--muted);
+   font-family: var(--font-mono);
+   font-size: 0.7rem;
+   line-height: 1.4;
+   cursor: pointer;
+   transition: border-color 0.15s ease, color 0.15s ease;
+}
+.copy-code-btn:hover { border-color: var(--line-strong); color: var(--text); }
+.copy-code-btn:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
 
 .k  { color: var(--accent); }   /* keywords / imports */
 .s  { color: var(--warm);   }   /* strings            */

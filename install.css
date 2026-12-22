@@ -112,7 +112,9 @@
    above is for the single-paragraph panels, so restore the separation */
 .os-variant p + p,
 .os-variant p + pre,
-.os-variant pre + p { margin-top: 0.6rem; }
+.os-variant p + .code-block,
+.os-variant pre + p,
+.os-variant .code-block + p { margin-top: 0.6rem; }
 /* shell prompt as a non-selectable marker, so copy/paste omits the "$ " */
 .cmd { display: block; line-height: 1.35; }
 .cmd::before {
