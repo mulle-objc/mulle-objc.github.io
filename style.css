@@ -594,11 +594,16 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 }
 
 /* ----------------------------------------------------------------- modules */
-.module-group { margin-bottom: 2rem; }
+#inside { padding-top: 2.5rem; padding-bottom: 2rem; }
+#inside .section-lead,
+#support .section-lead { margin-bottom: 1.2rem; }
+
+.module-group { margin-bottom: 1rem; }
+.module-group:last-child { margin-bottom: 0; }
 
 .group-title {
-   margin: 0 0 0.9rem;
-   font-size: 0.92rem;
+   margin: 0 0 0.5rem;
+   font-size: 0.82rem;
    text-transform: uppercase;
    letter-spacing: 0.08em;
    color: var(--muted);
@@ -606,16 +611,18 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 
 .modules {
    display: grid;
-   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-   gap: 0.7rem;
+   grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+   gap: 0.4rem;
 }
 
 .module {
    background: var(--panel);
    border: 1px solid var(--line);
    border-radius: var(--radius);
-   padding: 0.85rem 1rem;
-   font-size: 0.9rem;
+   padding: 0.4rem 0.5rem;
+   font-size: 0.76rem;
+   line-height: 1.4;
+   overflow-wrap: anywhere;
    transition: border-color 0.15s ease, background 0.15s ease;
 }
 .module:hover {
@@ -623,13 +630,13 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
    background: var(--panel-hover);
 }
 .module > span {
-   margin-right: 0.5rem;
+   margin-right: 0.25rem;
    font-family: var(--font-mono);
    color: var(--accent-dim);
 }
 .module a { font-family: var(--font-mono); font-weight: 600; color: var(--text); }
 .module a:hover { color: var(--accent); }
-.module p { margin: 0.2rem 0 0 1.4rem; color: var(--faint); font-size: 0.82rem; }
+.module p { margin: 0.1rem 0 0; color: var(--faint); font-size: 0.66rem; line-height: 1.35; }
 
 /* not-yet-released libraries — ghosted */
 .module-soon {
@@ -656,43 +663,11 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 
 .section-note { margin-top: 2rem; color: var(--faint); font-size: 0.92rem; }
 
-/* -------------------------------------------------------------- platforms */
-.platform-list { display: grid; gap: 0.7rem; margin-top: 1.5rem; }
-
-.platform {
-   display: flex;
-   flex-wrap: wrap;
-   align-items: center;
-   gap: 0.5rem;
-   background: var(--panel);
-   border: 1px solid var(--line);
-   border-radius: var(--radius);
-   padding: 0.75rem 1rem;
-}
-
-.platform-os {
-   color: var(--text);
-   font-weight: 600;
-   min-width: 6.5rem;
-}
-
-.chip {
-   font-family: var(--font-mono);
-   font-size: 0.78rem;
-   color: var(--accent);
-   border: 1px solid var(--line-strong);
-   border-radius: 999px;
-   padding: 0.12rem 0.6rem;
-}
-
-.platform-note { margin: 0.2rem 0 0; color: var(--faint); font-size: 0.86rem; }
-.platform-note code { color: var(--warm); }
-
 /* ------------------------------------------------------------- feature band */
 .section-feature {
    position: relative;
    max-width: none;
-   padding: 5rem 1.5rem;
+   padding: 2.5rem 1.5rem;
    border-top: 1px solid var(--line);
    border-bottom: 1px solid var(--line);
    background: var(--bg-soft);
@@ -721,32 +696,30 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
    max-width: var(--maxw);
    margin: 0 auto;
    display: grid;
-   grid-template-columns: 1.4fr 1fr;
-   gap: 2.5rem;
+   grid-template-columns: 1.6fr 1fr;
+   gap: 1.2rem;
    align-items: stretch;
 }
 
 /* ---------------------------------------------------------------- platforms */
 .license-card {
-   grid-column: 1 / -1;
-   display: grid;
-   grid-template-columns: auto 1fr;
-   gap: 0.4rem 2.5rem;
-   align-items: center;
+   display: flex;
+   flex-wrap: wrap;
+   align-items: baseline;
+   gap: 0.2rem 0.6rem;
+   width: fit-content;
+   max-width: 100%;
+   margin: 0 0 0.5rem;
    background: var(--panel);
    border: 1px solid var(--line);
    border-radius: var(--radius);
-   padding: 1.5rem;
+   padding: 0.35rem 0.55rem;
 }
 .license-card h3 {
-   grid-column: 1;
-   grid-row: 1 / span 2;
-   align-self: center;
    margin: 0;
-   font-size: 1.03rem;
+   font-size: 0.78rem;
 }
-.license-card p { grid-column: 2; margin: 0; color: var(--muted); font-size: 0.93rem; }
-.license-card p:last-child { grid-row: 2; }
+.license-card p { margin: 0; color: var(--muted); font-size: 0.72rem; }
 
 /* ----------------------------------------------------------------- support */
 .support-list {
@@ -754,45 +727,46 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
    margin: 0;
    padding: 0;
    display: grid;
-   gap: 1rem;
+   gap: 0.5rem;
 }
 
 .support-item {
    display: flex;
-   gap: 1rem;
-   padding: 1.1rem 1.2rem;
+   gap: 0.65rem;
+   padding: 0.55rem 0.7rem;
    background: var(--panel);
    border: 1px solid var(--line);
    border-radius: var(--radius);
    transition: border-color 0.15s ease;
 }
 .support-item:hover { border-color: var(--line-strong); }
-.support-icon { font-size: 1.4rem; line-height: 1; }
-.support-item h3 { margin: 0 0 0.3rem; font-size: 1rem; }
-.support-item p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.support-icon { font-size: 1.1rem; line-height: 1; }
+.support-item h3 { margin: 0 0 0.15rem; font-size: 0.9rem; }
+.support-item p { margin: 0; color: var(--muted); font-size: 0.82rem; }
 
 .sponsor-card {
    background: var(--panel);
    border: 1px solid var(--line);
    border-radius: var(--radius);
-   padding: 1.5rem;
+   padding: 0.8rem;
    display: flex;
    flex-direction: column;
    justify-content: center;
 }
-.sponsor-card h3 { margin: 0 0 0.5rem; font-size: 1.03rem; }
-.sponsor-card p { margin: 0 0 1.1rem; color: var(--muted); font-size: 0.92rem; }
+.sponsor-card h3 { margin: 0 0 0.25rem; font-size: 0.92rem; }
+.sponsor-card p { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.82rem; }
 .sponsors {
    list-style: none;
    margin: 0;
    padding: 0;
    display: flex;
    align-items: center;
-   gap: 1.6rem;
+   gap: 1rem;
    flex-wrap: wrap;
 }
 .sponsors a { display: inline-flex; opacity: 0.85; }
 .sponsors a:hover { opacity: 1; }
+.sponsors img { height: 28px; width: auto; }
 
 /* ------------------------------------------------------------------ footer */
 .site-footer {

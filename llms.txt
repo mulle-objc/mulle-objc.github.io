@@ -82,9 +82,10 @@ cmake --build build --parallel
 - [MulleObjC](https://github.com/mulle-objc/MulleObjC): root classes (NSObject, MulleObject, NSThread, NSInvocation, ...)
 - [MulleFoundation](https://github.com/MulleFoundation): Foundation classes
 - [MulleWeb](https://github.com/MulleWeb): web classes
-- [mulle-core](https://github.com/mulle-core): C libraries under the runtime (allocator, containers, threads, unicode)
+- [mulle-core](https://mulle-core.github.io/): C libraries under the runtime (allocator, containers, threads, unicode)
+- [mulle-gfx](https://mulle-gfx.github.io/): geometry, colour, paths, bitmaps and layout
 - [mulle-cc](https://github.com/mulle-cc): mulle-clang compiler and mulle-gdb debugger
-- [mulle-sde](https://github.com/mulle-sde): dependency, build and test tool
+- [mulle-sde](https://mulle-sde.github.io/): dependency, build and test tool
 - [foundation-developer](https://github.com/MulleFoundation/foundation-developer#install): install instructions
 
 ## Optional
