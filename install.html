@@ -31,13 +31,13 @@
 
    <link rel="alternate" type="text/markdown" href="llms.txt" title="mulle-objc for AI assistants">
 
-   <!-- structured data; the two steps of this page -->
+   <!-- structured data; the three steps of this page -->
    <script type="application/ld+json">
    {
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "Install mulle-objc",
-      "description": "Install the mulle-clang compiler, then set up a mulle-objc project with cmake + git or mulle-sde.",
+      "description": "Install the mulle-clang compiler and build tools, then create and build a mulle-objc project with cmake + git or mulle-sde.",
       "url": "https://mulle-objc.github.io/install.html",
       "tool": [
          { "@type": "HowToTool", "name": "mulle-clang" },
@@ -53,9 +53,15 @@
          },
          {
             "@type": "HowToStep",
-            "name": "Set up the project",
-            "text": "Pick a class library (MulleObjC, MulleFoundation, MulleWebFoundation or MulleUI) and a build approach (cmake + git, or mulle-sde).",
+            "name": "Install the build tools",
+            "text": "Pick a class library (MulleObjC, MulleFoundation, MulleWebFoundation or MulleUI) and a build approach. For mulle-sde, install mulle-sde with the Mulle developer kits; cmake + git needs no extra installation.",
             "url": "https://mulle-objc.github.io/install.html#step-2"
+         },
+         {
+            "@type": "HowToStep",
+            "name": "Create and build the project",
+            "text": "Clone and build the matching cmake + git example, or create and build a mulle-sde project from the matching developer kit. For MulleUI, the default path creates a Galaga game with -d Galaga and gives your AI agent the Galaga prompt.",
+            "url": "https://mulle-objc.github.io/install.html#step-3"
          }
       ]
    }
@@ -204,9 +210,11 @@
          </div>
       </div>
 
-      <!-- ================= STEP 2: pick, output appears below ========== -->
+      <!-- ================= STEP 2: install tools ======================== -->
       <div class="install-step" id="step-2">
-         <h2><span class="step-num">2</span>Set up the project</h2>
+         <h2><span class="step-num">2</span>Install the build tools</h2>
+         <p>Pick a class library and a build approach. The matching
+         installation steps and project recipe appear below.</p>
 
          <div class="picker" id="picker">
 
@@ -215,30 +223,28 @@
                <label><input type="radio" name="lib" value="objc">
                   <span class="opt"><strong>MulleObjC</strong>
                   <small>Root classes only — NSObject / MulleObject. The smallest base. Recommended for games, graphic demos and mostly C executables.</small></span></label>
-               <label><input type="radio" name="lib" value="foundation" checked>
+               <label><input type="radio" name="lib" value="foundation">
                   <span class="opt"><strong>MulleFoundation</strong>
                   <small>Strings, arrays, dictionaries, dates — the everyday Foundation.</small></span></label>
                <label><input type="radio" name="lib" value="web">
                   <span class="opt"><strong>MulleWebFoundation</strong>
                   <small>HTTP, JSON and web classes, on top of MulleFoundation.</small></span></label>
-               <label><input type="radio" name="lib" value="mulleui">
+               <label><input type="radio" name="lib" value="mulleui" checked>
                   <span class="opt"><strong>MulleUI</strong>
                   <small>Games, demos and graphic tools — applications, windows, views and drawing via <code>mulle-ui-developer</code>.</small></span></label>
             </fieldset>
 
             <fieldset class="choice">
                <legend>Build approach</legend>
-               <label><input type="radio" name="build" value="cmake" checked>
+               <label><input type="radio" name="build" value="cmake">
                   <span class="opt"><strong>cmake + git</strong>
                   <small>Just cmake and git. Dependencies via FetchContent. No extra tooling.</small></span></label>
-               <label><input type="radio" name="build" value="sde">
+               <label><input type="radio" name="build" value="sde" checked>
                   <span class="opt"><strong>mulle-sde</strong>
                   <small>Managed dependencies, environments and tests. Best once a project grows or when you need to edit dependencies. On Windows, requires WSL.</small></span></label>
             </fieldset>
          </div>
 
-         <!-- generated output of the two choices above -->
-         <div class="recipe">
          <!-- ---- shared mulle-sde install, shown for any sde selection ---- -->
          <div class="sde-setup">
             <h3>Install mulle-sde with the Mulle developer kits</h3>
@@ -273,6 +279,20 @@ mulle-test;latest" \
             and includes the complete set.</p>
          </div>
 
+         <!-- ---- cmake + git has nothing extra to install here ---- -->
+         <div class="cmake-setup">
+            <h3>cmake + git</h3>
+            <p>No extra tools are needed here. <code>cmake</code> and
+            <code>git</code> were installed in step 1; continue to step 3 to
+            create and build the project.</p>
+         </div>
+      </div>
+
+      <!-- ================= STEP 3: create and build ===================== -->
+      <div class="install-step" id="step-3">
+         <h2><span class="step-num">3</span>Create and build the project</h2>
+
+         <div class="recipe">
          <!-- ---- mulle-sde variants ---- -->
          <div class="variant" data-build="sde" data-lib="objc">
             <p>With mulle-sde and the Mulle developer kits installed, create
@@ -290,11 +310,29 @@ mulle-test;latest" \
             <pre><code><span class="cmd">mulle-sde init -m mulle-web/webserver-developer executable</span><span class="cmd">mulle-sde craft</span><span class="cmd">mulle-sde run</span></code></pre>
          </div>
          <div class="variant" data-build="sde" data-lib="mulleui">
-            <p>With mulle-sde and the Mulle developer kits installed, create
-            a MulleUI game project:</p>
-            <pre><code><span class="cmd">mulle-sde init -m mulle-ui/game-developer -e opencode executable</span><span class="cmd">mulle-sde craft</span><span class="cmd">mulle-sde run</span></code></pre>
-            <p>For an app use <code>mulle-ui/app-developer</code>; for a
-            minimal demo use <code>mulle-ui/demo-developer</code>.</p>
+            <div class="first-game">
+               <div class="first-game-text">
+                  <p>With mulle-sde and the Mulle developer kits installed, create a
+                  Galaga game project:</p>
+                  <pre class="code-scroll"><code><span class="cmd">mulle-sde init -d Galaga -m mulle-ui/game-developer -e opencode executable</span><span class="cmd">mulle-sde craft</span><span class="cmd">mulle-sde run</span></code></pre>
+                  <p>Then give your AI agent this prompt:</p>
+                  <blockquote class="first-game-prompt">
+                     <p>Write a nice looking Galaga game with sounds. It should have
+                     the swooping aliens and the two “Galagas” which try to capture
+                     the player with a tractor beam. Once captured a shot to the
+                     Galaga will free the ship and then the player has side by side
+                     ships for double shots.</p>
+                  </blockquote>
+                  <p class="first-game-hint">Or press <strong>prompt install</strong>
+                  at the top left to copy the complete install + Galaga prompt.
+                  For an app use <code>mulle-ui/app-developer</code>; for a
+                  minimal demo use <code>mulle-ui/demo-developer</code>.</p>
+               </div>
+               <figure class="first-game-shot">
+                  <img src="pix/galaga.png" width="600" height="800" loading="lazy"
+                       alt="Galaga game written with mulle-objc and MulleUI">
+               </figure>
+            </div>
          </div>
 
          <!-- ---- cmake + git variants ---- -->

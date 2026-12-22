@@ -71,7 +71,7 @@ cmake --build build --parallel
 - [AI prompts](https://www.mulle-kybernetik.com/de-re-mulle-objc/prompts.html): instructions for AI assistants
 - [Cheatsheet](https://www.mulle-kybernetik.com/de-re-mulle-objc/cheatsheet.html): one compiling file with every construct
 - [Whole guide as one page](https://www.mulle-kybernetik.com/de-re-mulle-objc/book.html)
-- [Install](https://mulle-objc.github.io/install.html): compiler per OS (Homebrew, .deb, source) and project setup (cmake + git, mulle-sde)
+- [Install](https://mulle-objc.github.io/install.html): compiler per OS (Homebrew, .deb, source), project setup (cmake + git, mulle-sde) and an AI prompt to write a Galaga game as your first project
 - [The runtime in plain C](https://github.com/mulle-objc/mulle-objc-runtime/blob/master/book/chapter0-introduction.md)
 - [Objective-C Runtime in Pictures](https://www.mulle-kybernetik.com/objc-runtime-in-pictures/)
 - [Design articles](https://www.mulle-kybernetik.com/mulle-objc)

@@ -203,8 +203,9 @@
 /* ------------------------------------------------------- recipe switching */
 .recipe .variant { display: none; }
 
-/* the mulle-sde install block shows for every mulle-sde recipe */
-.sde-setup {
+/* step 2: install blocks for the chosen build approach */
+.sde-setup,
+.cmake-setup {
    display: none;
    margin: 0 0 2rem;
    padding: 1.1rem 1.2rem 1.2rem;
@@ -212,27 +213,80 @@
    border-radius: var(--radius);
    background: var(--panel);
 }
-.sde-setup h3 { margin: 0 0 0.6rem; font-size: 1rem; }
-.sde-setup p { margin: 0 0 0.7rem; }
-.sde-setup p:last-child { margin-bottom: 0; }
-.sde-setup pre { margin: 0 0 0.7rem; }
-#picker:has(input[name="build"][value="sde"]:checked) ~ .recipe .sde-setup {
+.sde-setup h3,
+.cmake-setup h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+.sde-setup p,
+.cmake-setup p { margin: 0 0 0.7rem; }
+.sde-setup p:last-child,
+.cmake-setup p:last-child { margin-bottom: 0; }
+.sde-setup pre,
+.cmake-setup pre { margin: 0 0 0.7rem; }
+#picker:has(input[name="build"][value="sde"]:checked) ~ .sde-setup,
+#picker:has(input[name="build"][value="cmake"]:checked) ~ .cmake-setup {
    display: block;
 }
 
-/* show only the variant matching both checked radios.
-   the form precedes .recipe, so use a general sibling combinator. */
-#picker:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="objc"]:checked)       ~ .recipe .variant[data-build="cmake"][data-lib="objc"],
-#picker:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="foundation"]:checked) ~ .recipe .variant[data-build="cmake"][data-lib="foundation"],
-#picker:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="web"]:checked)        ~ .recipe .variant[data-build="cmake"][data-lib="web"],
-#picker:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="mulleui"]:checked)     ~ .recipe .variant[data-build="cmake"][data-lib="mulleui"],
-#picker:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="objc"]:checked)         ~ .recipe .variant[data-build="sde"][data-lib="objc"],
-#picker:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="foundation"]:checked)   ~ .recipe .variant[data-build="sde"][data-lib="foundation"],
-#picker:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="web"]:checked)          ~ .recipe .variant[data-build="sde"][data-lib="web"],
-#picker:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="mulleui"]:checked)      ~ .recipe .variant[data-build="sde"][data-lib="mulleui"] {
+/* show only the step 3 project recipe matching both checked radios.
+   #step-2 (with the picker) precedes #step-3, so use a general sibling
+   combinator. */
+#step-2:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="objc"]:checked)       ~ #step-3 .recipe .variant[data-build="cmake"][data-lib="objc"],
+#step-2:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="foundation"]:checked) ~ #step-3 .recipe .variant[data-build="cmake"][data-lib="foundation"],
+#step-2:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="web"]:checked)        ~ #step-3 .recipe .variant[data-build="cmake"][data-lib="web"],
+#step-2:has(input[name="build"][value="cmake"]:checked):has(input[name="lib"][value="mulleui"]:checked)     ~ #step-3 .recipe .variant[data-build="cmake"][data-lib="mulleui"],
+#step-2:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="objc"]:checked)         ~ #step-3 .recipe .variant[data-build="sde"][data-lib="objc"],
+#step-2:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="foundation"]:checked)   ~ #step-3 .recipe .variant[data-build="sde"][data-lib="foundation"],
+#step-2:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="web"]:checked)          ~ #step-3 .recipe .variant[data-build="sde"][data-lib="web"],
+#step-2:has(input[name="build"][value="sde"]:checked):has(input[name="lib"][value="mulleui"]:checked)      ~ #step-3 .recipe .variant[data-build="sde"][data-lib="mulleui"] {
    display: block;
+}
+
+/* --------------------------------------------- MulleUI + mulle-sde first game */
+.first-game {
+   display: grid;
+   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+   gap: 1.5rem;
+   align-items: start;
+   margin: 0 0 1rem;
+   padding: 1.2rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius);
+   background: var(--panel);
+}
+.first-game-shot {
+   justify-self: center;
+   width: min(100%, 280px);
+   margin: 0;
+}
+.first-game-shot img {
+   display: block;
+   width: 100%;
+   height: auto;
+   border: 1px solid var(--line-strong);
+   border-radius: var(--radius);
+   box-shadow: 0 0 24px rgba(79, 214, 234, 0.18);
+}
+.first-game-text p { margin: 0 0 0.9rem; }
+.first-game-text pre { margin: 0 0 0.9rem; }
+.first-game-prompt {
+   margin: 0 0 0.9rem;
+   padding: 0.75rem 0.9rem;
+   border-left: 2px solid var(--accent);
+   border-radius: 0 var(--radius) var(--radius) 0;
+   background: var(--bg-soft);
+   color: var(--muted);
+   font-size: 0.92rem;
+}
+.first-game-prompt p { margin: 0; }
+.first-game-text .first-game-hint {
+   margin-bottom: 0;
+   color: var(--faint);
+   font-size: 0.86rem;
 }
 
 @media (max-width: 680px) {
    .picker { grid-template-columns: 1fr; }
+   .first-game { grid-template-columns: 1fr; }
+   .first-game-shot { width: min(100%, 240px); }
+   .first-game-text { order: 1; }
+   .first-game-shot { order: 2; }
 }
