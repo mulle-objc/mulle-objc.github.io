@@ -595,8 +595,7 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 
 /* ----------------------------------------------------------------- modules */
 #inside { padding-top: 2.5rem; padding-bottom: 2rem; }
-#inside .section-lead,
-#support .section-lead { margin-bottom: 1.2rem; }
+#inside .section-lead { margin-bottom: 1.2rem; }
 
 .module-group { margin-bottom: 1rem; }
 .module-group:last-child { margin-bottom: 0; }
@@ -663,41 +662,13 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 
 .section-note { margin-top: 2rem; color: var(--faint); font-size: 0.92rem; }
 
-/* ------------------------------------------------------------- feature band */
-.section-feature {
-   position: relative;
-   max-width: none;
-   padding: 2.5rem 1.5rem;
-   border-top: 1px solid var(--line);
-   border-bottom: 1px solid var(--line);
-   background: var(--bg-soft);
-   overflow: hidden;
-}
-.section-feature .section-title,
-.section-feature .section-lead {
-   max-width: var(--maxw);
-   margin-left: auto;
-   margin-right: auto;
-}
-
-.feature-glow {
-   position: absolute;
-   top: -50%;
-   left: 50%;
-   transform: translateX(-50%);
-   width: 70%;
-   height: 120%;
-   background: radial-gradient(50% 50% at 50% 50%, rgba(90, 140, 175, 0.10), transparent 70%);
-   pointer-events: none;
-}
+/* ----------------------------------------------------------------- support */
+.community { margin-top: 1.5rem; }
 
 .feature-grid {
-   position: relative;
-   max-width: var(--maxw);
-   margin: 0 auto;
    display: grid;
-   grid-template-columns: 1.6fr 1fr;
-   gap: 1.2rem;
+   grid-template-columns: 2fr 1fr;
+   gap: 0.6rem;
    align-items: stretch;
 }
 
@@ -721,52 +692,55 @@ pre.code-scroll { max-height: 24rem; overflow-y: auto; }
 }
 .license-card p { margin: 0; color: var(--muted); font-size: 0.72rem; }
 
-/* ----------------------------------------------------------------- support */
 .support-list {
    list-style: none;
    margin: 0;
    padding: 0;
    display: grid;
-   gap: 0.5rem;
+   gap: 0.3rem;
 }
 
 .support-item {
    display: flex;
-   gap: 0.65rem;
-   padding: 0.55rem 0.7rem;
+   align-items: baseline;
+   gap: 0.45rem;
+   padding: 0.3rem 0.45rem;
    background: var(--panel);
    border: 1px solid var(--line);
    border-radius: var(--radius);
+   font-size: 0.76rem;
+   line-height: 1.4;
    transition: border-color 0.15s ease;
 }
 .support-item:hover { border-color: var(--line-strong); }
-.support-icon { font-size: 1.1rem; line-height: 1; }
-.support-item h3 { margin: 0 0 0.15rem; font-size: 0.9rem; }
-.support-item p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.support-icon { font-size: 0.9rem; line-height: 1; }
+.support-item h3 { display: inline; margin: 0 0.25rem 0 0; font-size: 0.78rem; }
+.support-item p { display: inline; margin: 0; color: var(--muted); font-size: 0.76rem; }
 
 .sponsor-card {
    background: var(--panel);
    border: 1px solid var(--line);
    border-radius: var(--radius);
-   padding: 0.8rem;
+   padding: 0.45rem 0.55rem;
    display: flex;
    flex-direction: column;
    justify-content: center;
+   font-size: 0.76rem;
 }
-.sponsor-card h3 { margin: 0 0 0.25rem; font-size: 0.92rem; }
-.sponsor-card p { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.82rem; }
+.sponsor-card h3 { margin: 0 0 0.15rem; font-size: 0.82rem; }
+.sponsor-card p { margin: 0 0 0.35rem; color: var(--muted); font-size: 0.74rem; }
 .sponsors {
    list-style: none;
    margin: 0;
    padding: 0;
    display: flex;
    align-items: center;
-   gap: 1rem;
+   gap: 0.75rem;
    flex-wrap: wrap;
 }
 .sponsors a { display: inline-flex; opacity: 0.85; }
 .sponsors a:hover { opacity: 1; }
-.sponsors img { height: 28px; width: auto; }
+.sponsors img { height: 22px; width: auto; }
 
 /* ------------------------------------------------------------------ footer */
 .site-footer {
