@@ -252,7 +252,7 @@ code { font-size: 0.9em; color: var(--accent); }
 
 .hero-title {
    position: relative;
-   margin: 0 auto 1.2rem;
+   margin: 0 auto 0.2rem;
    max-width: 22ch;
    font-size: clamp(2.3rem, 5.5vw, 4rem);
    line-height: 1.08;
@@ -283,6 +283,36 @@ code { font-size: 0.9em; color: var(--accent); }
    color: var(--muted);
    font-size: 0.85rem;
 }
+
+.hero-evolution {
+   position: relative;
+   width: min(100%, 620px);
+   margin: 0 auto 1.5rem;
+}
+.hero-evolution img {
+   display: block;
+   width: 100%;
+   height: auto;
+}
+.hero-evolution figcaption {
+   position: relative;
+   height: 1.2em;
+   color: var(--muted);
+   font-family: var(--font-mono);
+   font-size: 0.7rem;
+   letter-spacing: 0.06em;
+   line-height: 1.2;
+}
+.hero-evolution figcaption span {
+   position: absolute;
+   transform: translateX(-50%);
+   white-space: nowrap;
+}
+.hero-evolution figcaption span:nth-child(1) { left: 18.9%; }
+.hero-evolution figcaption span:nth-child(2) { left: 34.7%; }
+.hero-evolution figcaption span:nth-child(3) { left: 51.2%; }
+.hero-evolution figcaption span:nth-child(4) { left: 67.1%; }
+.hero-evolution figcaption span:nth-child(5) { left: 81.4%; }
 
 /* --------------------------------------------------------------- code box */
 pre {
