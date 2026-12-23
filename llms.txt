@@ -84,7 +84,7 @@ cmake --build build --parallel
 - [MulleWeb](https://github.com/MulleWeb): web classes
 - [mulle-core](https://mulle-core.github.io/): C libraries under the runtime (allocator, containers, threads, unicode)
 - [mulle-gfx](https://mulle-gfx.github.io/): geometry, colour, paths, bitmaps and layout
-- [mulle-cc](https://github.com/mulle-cc): mulle-clang compiler and mulle-gdb debugger
+- [mulle-cc](https://mulle-cc.github.io/): mulle-clang compiler and mulle-gdb debugger
 - [mulle-sde](https://mulle-sde.github.io/): dependency, build and test tool
 - [foundation-developer](https://github.com/MulleFoundation/foundation-developer#install): install instructions
 

@@ -63,8 +63,7 @@
          <span class="brand-name">mulle-objc</span>
       </a>
       <ul class="nav-links">
-         <li><a href="#guide">All about</a></li>
-         <li><a href="#benefits">Benefits</a></li>
+         <li><a href="#guide">About</a></li>
          <li><a href="#inside">Ecosystem</a></li>
       </ul>
       <div class="nav-actions">
@@ -99,7 +98,7 @@
       <p class="section-lead">You write C and want objects, strings and
       containers, without moving to C++ or a garbage-collected language.
       Objective-C is C plus one idea, the message send, and a few keywords to
-      go with it. mulle-objc brings it to every platform C runs on.
+      go with it. mulle-objc brings it to the platforms where C runs.
       <span class="lead-aside">Coming from Apple's Objective-C?
       <a href="https://www.mulle-kybernetik.com/de-re-mulle-objc/differences.html" rel="noopener">Read the differences</a>.</span></p>
 
@@ -120,21 +119,21 @@
 
          <article class="card card-tint-1 rose-tip tip-1">
             <h3>It's still C</h3>
-            <p>Every C header, library and debugger keeps working. A message send is a
-            C function call you can step through.</p>
+            <p>Your C headers, libraries and debugger keep working. A message
+            send is a C function call you can step through.</p>
          </article>
 
          <article class="card card-tint-2 rose-tip tip-2">
-            <h3>Batteries included</h3>
-            <p>Strings, arrays, dictionaries, dates, formatters, archiving:
-            MulleFoundation covers what C leaves to you.</p>
+            <h3>Strings and containers</h3>
+            <p>MulleFoundation comes with strings, arrays, dictionaries, dates,
+            number formatting and archiving, ready to use.</p>
          </article>
 
          <article class="card card-tint-3 rose-tip tip-3">
             <h3>Catches thread bugs</h3>
             <p>Every object knows the thread it belongs to. In debug builds a
-            message from any other thread fails on the spot, with a stack
-            trace. The race you could never reproduce becomes a bug report.</p>
+            message from another thread stops with a stack trace, which makes
+            many threading mistakes easy to find.</p>
          </article>
 
          <article class="card card-tint-1 rose-tip tip-4">
@@ -144,31 +143,35 @@
          </article>
 
          <article class="card card-tint-2 rose-tip tip-5">
-            <h3>No runtime surprises</h3>
-            <p>No garbage collector, no ARC: an object goes away when you release it.
-            Plug in your own allocator.</p>
+            <h3>You control memory</h3>
+            <p>No garbage collector and no ARC. An object is freed when you
+            release it for the last time. You can also plug in your own
+            allocator.</p>
          </article>
 
          <article class="card card-tint-3 rose-tip tip-6">
-            <h3>Ships like C</h3>
-            <p>One statically linked executable. No runtime to install, no VM. Or
-            build a plugin that unloads cleanly.</p>
+            <h3>Links statically</h3>
+            <p>Your program is a single executable. There is no runtime to
+            install and no VM. Plugins can be unloaded cleanly, too.</p>
          </article>
       </div>
 
       <aside class="card license-card rose-license">
          <h3>BSD-3-Clause</h3>
-         <p>Runtime, class libraries and tools: BSD, fine for commercial use.
-         The compiler keeps the LLVM license, the debugger GPL3.</p>
+         <p>The runtime, class libraries and tools are BSD-licensed, so you can
+         use them in commercial products. The compiler stays under the LLVM
+         license, the debugger under GPL3.</p>
          <p><a href="https://www.gnu.org/licenses/bsd.en.html" rel="noopener">Read the BSD license ↗</a></p>
       </aside>
    </section>
 
-   <!-- ============ HERO ============ -->
+   <!-- ============ GUIDES ============ -->
    <section class="section" id="guide">
       <h2 class="section-title">All about mulle-objc</h2>
-      <p class="section-lead">A whole shelf of guides. Start with the
-      developer guide; each of the others goes deep on one topic.</p>
+      <p class="section-lead">Start with the developer guide, De Re mulle-objc.
+      It walks you through the language, the Foundation and the tools. Each of
+      the other guides explains one topic in depth, from object lifetimes to the
+      inner workings of the runtime.</p>
 
       <ul class="gallery">
          <li class="gallery-item gallery-main">
@@ -276,16 +279,16 @@
    <!-- ============ ECOSYSTEM ============ -->
    <section class="section" id="inside">
       <h2 class="section-title">The mulle-objc ecosystem</h2>
-      <p class="section-lead">One team builds the whole stack: compiler,
-      runtime, C libraries and the Foundation. They are versioned and released
-      together, so the pieces fit and upgrades do not fight each other.</p>
+      <p class="section-lead">The compiler, the runtime, the C libraries and
+      the class libraries share the same philosophy and are released together,
+      so the versions fit each other.</p>
 
       <div class="module-group">
          <h3 class="group-title">Class libraries</h3>
          <div class="modules">
-            <article class="module"><span aria-hidden="true">🏛️</span><a href="https://github.com/MulleFoundation" rel="noopener">MulleFoundation</a><p>Foundation-style classes on top of MulleObjC</p></article>
+            <article class="module"><span aria-hidden="true">🏛️</span><a href="https://github.com/MulleFoundation" rel="noopener">MulleFoundation</a><p>Strings, collections, dates and more</p></article>
             <article class="module"><span aria-hidden="true">💎</span><a href="https://github.com/mulle-objc/MulleObjC" rel="noopener">MulleObjC</a><p>Root classes: NSObject, NSThread, NSInvocation, …</p></article>
-            <article class="module"><span aria-hidden="true">🕸️</span><a href="https://github.com/MulleWeb" rel="noopener">MulleWeb</a><p>Web classes for the mulle-objc ecosystem</p></article>
+            <article class="module"><span aria-hidden="true">🕸️</span><a href="https://github.com/MulleWeb" rel="noopener">MulleWeb</a><p>HTTP, JSON and web server classes</p></article>
             <article class="module"><span aria-hidden="true">🖥️</span><a href="https://github.com/mulleui" rel="noopener">MulleUI</a><p>Games, demos and graphic tools</p></article>
             <article class="module module-soon"><span aria-hidden="true">🗂️</span><a href="https://github.com/mulleeof" rel="noopener">MulleEOF</a><p>Enterprise Objects Framework (planned)</p></article>
          </div>
@@ -294,8 +297,8 @@
       <div class="module-group">
          <h3 class="group-title">C foundation</h3>
          <div class="modules">
-            <article class="module"><span aria-hidden="true">⏩</span><a href="https://github.com/mulle-objc/mulle-objc-runtime" rel="noopener">mulle-objc-runtime</a><p>Fast, portable Objective-C runtime in C</p></article>
-            <article class="module"><span aria-hidden="true">🌋</span><a href="https://mulle-core.github.io/" rel="noopener">mulle-core</a><p>Amalgamated C library powering the runtime</p></article>
+            <article class="module"><span aria-hidden="true">⏩</span><a href="https://github.com/mulle-objc/mulle-objc-runtime" rel="noopener">mulle-objc-runtime</a><p>The Objective-C runtime, written in C</p></article>
+            <article class="module"><span aria-hidden="true">🌋</span><a href="https://mulle-core.github.io/" rel="noopener">mulle-core</a><p>Allocator, containers, threads and unicode</p></article>
             <article class="module"><span aria-hidden="true">🧩</span><a href="https://mulle-gfx.github.io/" rel="noopener">mulle-gfx</a><p>Geometry, colour, paths, bitmaps and layout</p></article>
             <article class="module"><span aria-hidden="true">🛸</span><a href="https://github.com/mulle-core/mulle-core-all-load" rel="noopener">mulle-core-all-load</a><p>Initialization and stack traces</p></article>
          </div>
@@ -304,7 +307,7 @@
       <div class="module-group">
          <h3 class="group-title">Compiler &amp; debugger</h3>
          <div class="modules">
-            <article class="module"><span aria-hidden="true">🔨</span><a href="https://github.com/mulle-cc" rel="noopener">mulle-cc</a><p>mulle-clang compiler and mulle-gdb debugger</p></article>
+            <article class="module"><span aria-hidden="true">🔨</span><a href="https://mulle-cc.github.io/" rel="noopener">mulle-cc</a><p>mulle-clang compiler and mulle-gdb debugger</p></article>
             <article class="module"><span aria-hidden="true">⏩</span><a href="https://github.com/mulle-cc/mulle-objc-cc" rel="noopener">mulle-objc-cc</a><p>Make mulle-clang the default Objective-C compiler</p></article>
             <article class="module"><span aria-hidden="true">📜</span><a href="https://github.com/craftinfo" rel="noopener">craftinfo</a><p>Build recipes for third-party projects</p></article>
          </div>
@@ -314,14 +317,15 @@
          <h3 class="group-title">Tools</h3>
          <div class="modules">
             <article class="module"><span aria-hidden="true">&gt;_</span><a href="https://mulle-sde.github.io/" rel="noopener">mulle-sde</a><p>Dependencies, builds and tests from the shell</p></article>
-            <article class="module"><span aria-hidden="true">🎩</span><a href="https://github.com/mulle-objc/mulle-objc-developer" rel="noopener">mulle-objc-developer</a><p>mulle-sde developer kit for mulle-objc</p></article>
+            <article class="module"><span aria-hidden="true">🎩</span><a href="https://github.com/mulle-objc/mulle-objc-developer" rel="noopener">mulle-objc-developer</a><p>mulle-objc project templates for mulle-sde</p></article>
          </div>
       </div>
 
       <!-- ============ COMMUNITY ============ -->
       <div class="community" id="support">
-      <p class="section-lead">A small project with an open door. Ask a
-      question, file a bug, or put the logo on your profile.</p>
+      <p class="section-lead">mulle-objc is an indie project and happy to hear
+      from you. Ask questions on Discord, report bugs on GitHub, or show your
+      support on your GitHub profile.</p>
 
       <div class="feature-grid">
          <div class="support-list">
@@ -337,9 +341,8 @@
                <span class="support-icon" aria-hidden="true">🪪</span>
                <div>
                   <h3>Become a public member</h3>
-                  <p>Support the project by
-                  <a href="https://github.com/mulle-objc/mulle-objc.github.io/issues/1" rel="noopener">becoming a public member</a>
-                  of <code>mulle-objc</code> — and get a nice logo for your GitHub profile.</p>
+                  <p><a href="https://github.com/mulle-objc/mulle-objc.github.io/issues/1" rel="noopener">Join the mulle-objc organization</a>
+                  on GitHub and the mulle-objc logo appears on your profile.</p>
                </div>
             </article>
             <article class="support-item">
@@ -354,7 +357,7 @@
 
          <aside class="sponsor-card">
             <h3>Sponsored by</h3>
-            <p>Thanks to our sponsors for supporting the project.</p>
+            <p>Thank you to these companies for supporting mulle-objc.</p>
             <ul class="sponsors">
                <li><a href="https://kilo.ai" rel="noopener"><img src="pix/kilocode.png" alt="kilocode" height="40"></a></li>
                <li><a href="https://www.jetbrains.com" rel="noopener"><img src="pix/jetbrains-mono-white.svg" alt="JetBrains" height="40"></a></li>
